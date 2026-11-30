@@ -32,6 +32,16 @@ Dependencies:
     After unpacking elsewhere, set TICPS_ARCHIVE to its absolute path for the full-body and latency scripts.
 
 Commands (from this experiment directory):
+  For the physics reruns, set the CPU thread counts before starting Python.
+  NumPy can initialize its BLAS pool at import time. Using more threads can
+  change the closed-loop trajectory even when the run reaches the same horizon.
+  In a POSIX shell:
+       export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+  In PowerShell:
+       $env:OPENBLAS_NUM_THREADS = "1"
+       $env:OMP_NUM_THREADS = "1"
+       $env:MKL_NUM_THREADS = "1"
+
   1) Repeat desktop forward-pass timing for PyTorch and NumPy; new files go to ./rerun/:
        python latency_benchmark.py
   2) Run the full-body benchmark, then select the paired showcase traces from its results in ./rerun/:
