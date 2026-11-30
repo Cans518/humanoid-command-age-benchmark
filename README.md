@@ -5,6 +5,7 @@
 ### Communications-Aware Whole-Body Digital Twin & Command-Age Runtime Assurance for Networked Humanoid Control
 
 [![Verify archived results](https://github.com/Cans518/humanoid-command-age-benchmark/actions/workflows/verify.yml/badge.svg)](https://github.com/Cans518/humanoid-command-age-benchmark/actions/workflows/verify.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24693296.svg)](https://doi.org/10.5281/zenodo.24693296)
 [![Release](https://img.shields.io/github/v/release/Cans518/humanoid-command-age-benchmark?color=0b6e99)](https://github.com/Cans518/humanoid-command-age-benchmark/releases)
 [![Companion Site](https://img.shields.io/badge/Companion_Site-Interactive_50Hz_Telemetry-1a7f64)](https://humanoid-digital-twin-rta-2026.mzees.cn)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -179,15 +180,18 @@ humanoid-command-age-benchmark/
 If you find this benchmark, codebase, or dataset useful, please cite:
 
 ```bibtex
-@article{li2026humanoid_command_age,
-  title   = {Communications-Aware Whole-Body Digital Twin and Command-Age Runtime Assurance for Networked Humanoid Control},
-  author  = {Li, Liang and Xie, Yuhang and Wang, Zhengrong and Fei, Haolin},
-  year    = {2026},
-  url     = {https://github.com/Cans518/humanoid-command-age-benchmark}
+@software{li2026humanoid_command_age_code,
+  title     = {Humanoid Command-Age Benchmark: Communications-Aware Whole-Body Digital Twin and Runtime Assurance},
+  author    = {Li, Liang and Xie, Yuhang and Wang, Zhengrong and Fei, Haolin},
+  year      = {2026},
+  version   = {v1.0.0},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24693296},
+  url       = {https://doi.org/10.5281/zenodo.24693296}
 }
 ```
 
-Metadata is also available via [`CITATION.cff`](CITATION.cff) (or GitHub's **"Cite this repository"** button).
+Metadata is also available via [`CITATION.cff`](CITATION.cff) (or GitHub's **"Cite this repository"** button). Archived on Zenodo under DOI [`10.5281/zenodo.24693296`](https://doi.org/10.5281/zenodo.24693296).
 
 ---
 

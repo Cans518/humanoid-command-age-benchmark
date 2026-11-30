@@ -3,6 +3,7 @@ title: "Humanoid Command-Age Benchmark: Communications-Aware Whole-Body Digital 
 message: "If you use this benchmark, training pipeline, or archived dataset in your research, please cite the accompanying work as below."
 type: software
 version: 1.0.0
+doi: "10.5281/zenodo.24693296"
 date-released: "2026-12-01"
 license: MIT
 repository-code: "https://github.com/Cans518/humanoid-command-age-benchmark"
