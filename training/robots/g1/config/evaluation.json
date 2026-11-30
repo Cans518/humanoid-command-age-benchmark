@@ -1,0 +1,136 @@
+{
+  "motion": "robots/g1/target/motion.npz",
+  "cases": [
+    {
+      "id": "full_nominal",
+      "start_frame": 0,
+      "steps": 7409,
+      "dv": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "full_vx_plus",
+      "start_frame": 0,
+      "steps": 7409,
+      "dv": [
+        0.03,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "full_vx_minus",
+      "start_frame": 0,
+      "steps": 7409,
+      "dv": [
+        -0.03,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "full_vy_plus",
+      "start_frame": 0,
+      "steps": 7409,
+      "dv": [
+        0,
+        0.03,
+        0
+      ]
+    },
+    {
+      "id": "full_vy_minus",
+      "start_frame": 0,
+      "steps": 7409,
+      "dv": [
+        0,
+        -0.03,
+        0
+      ]
+    },
+    {
+      "id": "local115_nominal",
+      "start_frame": 5750,
+      "steps": 850,
+      "dv": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "local115_vx_plus",
+      "start_frame": 5750,
+      "steps": 850,
+      "dv": [
+        0.03,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "local115_vx_minus",
+      "start_frame": 5750,
+      "steps": 850,
+      "dv": [
+        -0.03,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "local115_vy_plus",
+      "start_frame": 5750,
+      "steps": 850,
+      "dv": [
+        0,
+        0.03,
+        0
+      ]
+    },
+    {
+      "id": "local115_vy_minus",
+      "start_frame": 5750,
+      "steps": 850,
+      "dv": [
+        0,
+        -0.03,
+        0
+      ]
+    },
+    {
+      "id": "entry110",
+      "start_frame": 5500,
+      "steps": 1100
+    },
+    {
+      "id": "tail132",
+      "start_frame": 6600,
+      "steps": 809
+    },
+    {
+      "id": "old60_75",
+      "start_frame": 3000,
+      "steps": 750
+    },
+    {
+      "id": "prefix46",
+      "start_frame": 0,
+      "steps": 2300
+    },
+    {
+      "id": "core123",
+      "start_frame": 6150,
+      "steps": 450
+    }
+  ],
+  "checkpoints": [
+    {
+      "label": "N13_F1000_full_confirmed",
+      "path": "robots/g1/models/final.pt"
+    }
+  ]
+}

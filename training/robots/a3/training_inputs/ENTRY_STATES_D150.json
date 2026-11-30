@@ -1,0 +1,40 @@
+{
+  "sha256": "cb12c97a7c693bff040c7cc92744b6c902926a0dcf2773d9ff96a9f622fb48e7",
+  "source_trajectory_sha256": "1470575d9a2551b98f49b371f69f2686f3feb2e5a45a8993ad50a1b548130a87",
+  "source_checkpoint_sha256": "a0fbab3ea53051d5be9c42ad2c4eaf6142dd365ae4fd227a391fff4514e68658",
+  "reference_sha256": "60f379656253ad8ce6724b96351314d4ea51fb74298d345210d0f578d461a148",
+  "sample_count": 896,
+  "groups": {
+    "0": {
+      "count": 336,
+      "source_seconds": [
+        110.0,
+        114.98
+      ]
+    },
+    "1": {
+      "count": 332,
+      "source_seconds": [
+        115.04,
+        119.96
+      ]
+    },
+    "2": {
+      "count": 228,
+      "source_seconds": [
+        120.02,
+        123.38
+      ]
+    }
+  },
+  "case_sources": [
+    "full0",
+    "full_vxplus",
+    "full_vxminus",
+    "s58"
+  ],
+  "states": "Actual native q,dq,root pose and COM velocity, previous control action and processed PD target. Root position translated to local environment origin.",
+  "use": "Training-only episode starts, 30% environment roles, equal early/middle/late entry groups; no replayed state resets or teacher action switching in frozen evaluation.",
+  "all_fields_finite": true,
+  "root_quat_max_norm_error": 1.7881393432617188e-07
+}

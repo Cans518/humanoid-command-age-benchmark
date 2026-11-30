@@ -1,0 +1,20 @@
+{
+  "cases": [
+    {
+      "name": "full0_independent",
+      "start_frame": 0,
+      "steps": 7409,
+      "control_intervals": 7409,
+      "seconds": 148.18,
+      "requested_intervals": 7409,
+      "completed_window": true,
+      "completed_whole_motion": true,
+      "termination_reasons": [],
+      "joint_rmse": 0.2585057020187378,
+      "world_rmse": 0.21095652878284454,
+      "removed_rmse": 0.06105802208185196
+    }
+  ],
+  "checkpoint_sha256": "2d281b8dc2df2fe3bec6156f3f2ac4c354207abe1a53c30ee3a4087dc16e7b6d",
+  "reference_sha256": "60f379656253ad8ce6724b96351314d4ea51fb74298d345210d0f578d461a148"
+}

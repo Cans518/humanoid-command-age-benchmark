@@ -27,9 +27,8 @@ Supplementary Methods, Raw Data Inventory, and Replication Guide
 Dependencies:
   - Physics & Torch environment: Python 3.8.20, MuJoCo 3.1.6, PyTorch 2.1.2 (CPU), NumPy 1.24.4
   - Plotting & ONNX environment: Python 3.12.9, Matplotlib 3.11.2, ONNX Runtime 1.31.0, Pillow 12.3.0
-  - Physics and new host timing measurements require access to the locked A3/G1 archive.
-    The working tree places it at ../../A3_G1_TaiJi_Final relative to experiment/.
-    After unpacking elsewhere, set TICPS_ARCHIVE to its absolute path for the full-body and latency scripts.
+  - The training inputs, policies, and robot assets are in ../training/.
+    Set TICPS_ARCHIVE to use another copy for the full-body and latency scripts.
 
 Commands (from this experiment directory):
   For the physics reruns, set the CPU thread counts before starting Python.
@@ -48,7 +47,7 @@ Commands (from this experiment directory):
        python wholebody_benchmark.py
        python record_showcase_traces.py
   3) Reduced 7-DOF fixed-torso arm contrast benchmark:
-       python arm_benchmark.py ../../A3_G1_TaiJi_Final rerun
+       python arm_benchmark.py ../training rerun
      If unpacked separately, replace the first argument with the absolute archive path.
   4) Regenerate manuscript figures under ../source/. Figures 2-6 use inputs in this supplement.
      Figure 1 additionally needs authorized A3.mp4 and G1.mp4 two directories above the scripts
@@ -60,9 +59,9 @@ Commands (from this experiment directory):
   5) Print archived aggregate tables (figures.py also checks them against the run files):
        python print_tables.py
 
-3. VERIFIED INPUT FILE CHECKSUMS (SHA-256, relative to A3_G1_TaiJi_Final/)
+3. DISTRIBUTED INPUT FILE CHECKSUMS (SHA-256, relative to training/)
 --------------------------------------------------------------------------
-  2d281b8dc2df2fe3bec6156f3f2ac4c354207abe1a53c30ee3a4087dc16e7b6d  robots/a3/models/final.pt
+  77e880be0177a7ebfe93e4a40c3c22b866bc78650279acf04aa1e7379f49e18a  robots/a3/models/final.pt
   8f5f2c6231681bb218c7bda45e0604b147c3ca8e4ae4f715d434d64740edc010  robots/a3/training_inputs/resume.pt
   60f379656253ad8ce6724b96351314d4ea51fb74298d345210d0f578d461a148  robots/a3/target/motion.npz
   a85eef849d65105f5c222961589445f94b7d26e1726eba24b4781212423e441a  robots/a3/assets/urdf/a3_089_rigid_foot.urdf

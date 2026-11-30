@@ -1,0 +1,72 @@
+{
+  "motion": "robots/a3/target/motion.npz",
+  "ankle_damping": 1.2,
+  "cases": [
+    {
+      "name": "full0",
+      "start_frame": 0,
+      "steps": 7409
+    },
+    {
+      "name": "full_vxplus",
+      "start_frame": 0,
+      "steps": 7409,
+      "dv": [
+        0.03,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "full_vxminus",
+      "start_frame": 0,
+      "steps": 7409,
+      "dv": [
+        -0.03,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "s58",
+      "start_frame": 2900,
+      "steps": 4509
+    },
+    {
+      "name": "s115",
+      "start_frame": 5750,
+      "steps": 1659
+    },
+    {
+      "name": "s120",
+      "start_frame": 6000,
+      "steps": 1409
+    },
+    {
+      "name": "s123.46",
+      "start_frame": 6173,
+      "steps": 1236
+    },
+    {
+      "name": "s132",
+      "start_frame": 6600,
+      "steps": 809
+    },
+    {
+      "name": "s135",
+      "start_frame": 6750,
+      "steps": 659
+    },
+    {
+      "name": "s140",
+      "start_frame": 7000,
+      "steps": 409
+    }
+  ],
+  "checkpoints": [
+    {
+      "label": "C40blend",
+      "path": "robots/a3/models/final.pt"
+    }
+  ]
+}

@@ -1,0 +1,484 @@
+{
+  "robot_contract": "A3 SONIC089 rigid-foot asset + released024 nominal serial PD gains, local BeyondMimic adapter",
+  "asset": "assets/urdf/a3_089_rigid_foot.urdf",
+  "asset_sha256": "a85eef849d65105f5c222961589445f94b7d26e1726eba24b4781212423e441a",
+  "initial_joint_pos": {
+    "left_hip_pitch_joint": -0.1311,
+    "right_hip_pitch_joint": -0.1311,
+    "left_hip_roll_joint": 0.0056,
+    "right_hip_roll_joint": -0.0056,
+    "left_hip_yaw_joint": -0.0348,
+    "right_hip_yaw_joint": 0.0348,
+    "left_knee_joint": 0.2468,
+    "right_knee_joint": 0.2468,
+    "left_ankle_pitch_joint": -0.1204,
+    "right_ankle_pitch_joint": -0.1204,
+    "left_ankle_roll_joint": -0.0078,
+    "right_ankle_roll_joint": 0.0078,
+    "waist_yaw_joint": 0.0,
+    "waist_roll_joint": 0.0,
+    "waist_pitch_joint": 0.0,
+    "left_shoulder_pitch_joint": 0.3,
+    "right_shoulder_pitch_joint": 0.3,
+    "left_shoulder_roll_joint": 0.12,
+    "right_shoulder_roll_joint": -0.12,
+    "left_shoulder_yaw_joint": 0.0,
+    "right_shoulder_yaw_joint": 0.0,
+    "left_elbow_joint": 0.8,
+    "right_elbow_joint": 0.8,
+    "left_wrist_roll_joint": 0.0,
+    "right_wrist_roll_joint": 0.0,
+    "left_wrist_pitch_joint": 0.0,
+    "right_wrist_pitch_joint": 0.0,
+    "left_wrist_yaw_joint": 0.0,
+    "right_wrist_yaw_joint": 0.0
+  },
+  "initial_root_pos": [
+    0,
+    0,
+    1.09
+  ],
+  "actuators": {
+    "legs": {
+      "joint_names_expr": [
+        ".*_hip_roll_joint",
+        ".*_hip_yaw_joint",
+        ".*_hip_pitch_joint",
+        ".*_knee_joint"
+      ],
+      "effort_limit_sim": {
+        ".*_hip_roll_joint": 220.0,
+        ".*_hip_yaw_joint": 220.0,
+        ".*_hip_pitch_joint": 220.0,
+        ".*_knee_joint": 300.0
+      },
+      "velocity_limit_sim": {
+        ".*_hip_roll_joint": 12.042771838760874,
+        ".*_hip_yaw_joint": 12.042771838760874,
+        ".*_hip_pitch_joint": 12.042771838760874,
+        ".*_knee_joint": 14.660765716752367
+      },
+      "stiffness": {
+        ".*_hip_roll_joint": 120,
+        ".*_hip_yaw_joint": 80,
+        ".*_hip_pitch_joint": 80,
+        ".*_knee_joint": 250.0
+      },
+      "damping": {
+        ".*_hip_roll_joint": 4.0,
+        ".*_hip_yaw_joint": 3.0,
+        ".*_hip_pitch_joint": 3.0,
+        ".*_knee_joint": 8.0
+      },
+      "armature": {
+        ".*_hip_roll_joint": 0.06646569890856839,
+        ".*_hip_yaw_joint": 0.06646569890856839,
+        ".*_hip_pitch_joint": 0.06646569890856839,
+        ".*_knee_joint": 0.12034039999999999
+      },
+      "friction": {
+        ".*_hip_roll_joint": 0.15,
+        ".*_hip_yaw_joint": 0.15,
+        ".*_hip_pitch_joint": 0.15,
+        ".*_knee_joint": 0.15
+      },
+      "dynamic_friction": {
+        ".*_hip_roll_joint": 0.1,
+        ".*_hip_yaw_joint": 0.1,
+        ".*_hip_pitch_joint": 0.1,
+        ".*_knee_joint": 0.1
+      }
+    },
+    "feet": {
+      "joint_names_expr": [
+        ".*_ankle_pitch_joint",
+        ".*_ankle_roll_joint"
+      ],
+      "effort_limit_sim": {
+        ".*_ankle_pitch_joint": 118.2,
+        ".*_ankle_roll_joint": 54.75
+      },
+      "velocity_limit_sim": {
+        ".*_ankle_pitch_joint": 10.8,
+        ".*_ankle_roll_joint": 19.37
+      },
+      "stiffness": {
+        ".*_ankle_pitch_joint": 60.0,
+        ".*_ankle_roll_joint": 60.0
+      },
+      "damping": {
+        ".*_ankle_pitch_joint": 1.2,
+        ".*_ankle_roll_joint": 1.2
+      },
+      "armature": {
+        ".*_ankle_pitch_joint": 0.06444060531016461,
+        ".*_ankle_roll_joint": 0.02012630058442085
+      },
+      "friction": {
+        ".*_ankle_pitch_joint": 0.25,
+        ".*_ankle_roll_joint": 0.25
+      },
+      "dynamic_friction": {
+        ".*_ankle_pitch_joint": 0.2,
+        ".*_ankle_roll_joint": 0.2
+      }
+    },
+    "waist": {
+      "joint_names_expr": [
+        "waist_yaw_joint",
+        "waist_roll_joint",
+        "waist_pitch_joint"
+      ],
+      "effort_limit_sim": {
+        "waist_yaw_joint": 200.0,
+        "waist_roll_joint": 42.0,
+        "waist_pitch_joint": 105.0
+      },
+      "velocity_limit_sim": {
+        "waist_yaw_joint": 12.042771838760874,
+        "waist_roll_joint": 22.7,
+        "waist_pitch_joint": 9.24785
+      },
+      "stiffness": {
+        "waist_yaw_joint": 85,
+        "waist_roll_joint": 50.0,
+        "waist_pitch_joint": 50.0
+      },
+      "damping": {
+        "waist_yaw_joint": 3.0,
+        "waist_roll_joint": 2.0,
+        "waist_pitch_joint": 2.0
+      },
+      "armature": {
+        "waist_yaw_joint": 0.06646569890856839,
+        "waist_roll_joint": 0.014620876134502001,
+        "waist_pitch_joint": 0.08820859155526001
+      },
+      "friction": {
+        "waist_yaw_joint": 0.15,
+        "waist_roll_joint": 0.15,
+        "waist_pitch_joint": 0.15
+      },
+      "dynamic_friction": {
+        "waist_yaw_joint": 0.1,
+        "waist_roll_joint": 0.1,
+        "waist_pitch_joint": 0.1
+      }
+    },
+    "arms": {
+      "joint_names_expr": [
+        ".*_shoulder_pitch_joint",
+        ".*_shoulder_roll_joint",
+        ".*_shoulder_yaw_joint",
+        ".*_elbow_joint",
+        ".*_wrist_roll_joint",
+        ".*_wrist_pitch_joint",
+        ".*_wrist_yaw_joint"
+      ],
+      "effort_limit_sim": {
+        ".*_shoulder_pitch_joint": 60.0,
+        ".*_shoulder_roll_joint": 60.0,
+        ".*_shoulder_yaw_joint": 24.0,
+        ".*_elbow_joint": 24.0,
+        ".*_wrist_roll_joint": 24.0,
+        ".*_wrist_pitch_joint": 6.0,
+        ".*_wrist_yaw_joint": 6.0
+      },
+      "velocity_limit_sim": {
+        ".*_shoulder_pitch_joint": 13.613568165555769,
+        ".*_shoulder_roll_joint": 13.613568165555769,
+        ".*_shoulder_yaw_joint": 15.707963267948966,
+        ".*_elbow_joint": 15.707963267948966,
+        ".*_wrist_roll_joint": 15.707963267948966,
+        ".*_wrist_pitch_joint": 12.775810124598491,
+        ".*_wrist_yaw_joint": 12.775810124598491
+      },
+      "stiffness": {
+        ".*_shoulder_pitch_joint": 40.0,
+        ".*_shoulder_roll_joint": 40.0,
+        ".*_shoulder_yaw_joint": 30.0,
+        ".*_elbow_joint": 30.0,
+        ".*_wrist_roll_joint": 30.0,
+        ".*_wrist_pitch_joint": 20.0,
+        ".*_wrist_yaw_joint": 20.0
+      },
+      "damping": {
+        ".*_shoulder_pitch_joint": 3.0,
+        ".*_shoulder_roll_joint": 3.0,
+        ".*_shoulder_yaw_joint": 2.0,
+        ".*_elbow_joint": 2.0,
+        ".*_wrist_roll_joint": 2.0,
+        ".*_wrist_pitch_joint": 2.0,
+        ".*_wrist_yaw_joint": 2.0
+      },
+      "armature": {
+        ".*_shoulder_pitch_joint": 0.012083368706200002,
+        ".*_shoulder_roll_joint": 0.012083368706200002,
+        ".*_shoulder_yaw_joint": 0.0049673513029504,
+        ".*_elbow_joint": 0.0049673513029504,
+        ".*_wrist_roll_joint": 0.0049673513029504,
+        ".*_wrist_pitch_joint": 0.0008100893337749999,
+        ".*_wrist_yaw_joint": 0.0008100893337749999
+      },
+      "friction": {
+        ".*_shoulder_pitch_joint": 0.1,
+        ".*_shoulder_roll_joint": 0.1,
+        ".*_shoulder_yaw_joint": 0.1,
+        ".*_elbow_joint": 0.1,
+        ".*_wrist_roll_joint": 0.1,
+        ".*_wrist_pitch_joint": 0.1,
+        ".*_wrist_yaw_joint": 0.1
+      },
+      "dynamic_friction": {
+        ".*_shoulder_pitch_joint": 0.1,
+        ".*_shoulder_roll_joint": 0.1,
+        ".*_shoulder_yaw_joint": 0.1,
+        ".*_elbow_joint": 0.1,
+        ".*_wrist_roll_joint": 0.1,
+        ".*_wrist_pitch_joint": 0.1,
+        ".*_wrist_yaw_joint": 0.1
+      }
+    }
+  },
+  "motor_constants": {
+    "ARMATURE_PFP_78_58": 0.012083368706200002,
+    "ARMATURE_PFP_93_65": 0.06646569890856839,
+    "ARMATURE_PFP_41_48": 0.0008100893337749999,
+    "ARMATURE_PFP_59_60": 0.0049673513029504,
+    "ARMATURE_PFP_110_75": 0.12034039999999999
+  },
+  "actuator_adapter_limitations": [
+    "Pinned G1 IsaacLab does not expose dynamic_friction; separately provided static friction is retained.",
+    "Uses nominal fixed joint-space armature and implicitPD. No pose-dependent parallel-ankle inertia correction or motor-space T-N saturation in this first functional baseline.",
+    "No SONIC policy or training algorithm is used; this is a new BeyondMimic A3 task."
+  ],
+  "mass_kg": 57.980610178,
+  "inertias": [
+    {
+      "link": "pelvis_link",
+      "mass": 4.86725331,
+      "min_inertia_eigenvalue": 0.0134987868218945
+    },
+    {
+      "link": "waist_yaw_Link",
+      "mass": 0.25877432,
+      "min_inertia_eigenvalue": 0.00018369781478992024
+    },
+    {
+      "link": "waist_roll_Link",
+      "mass": 0.18866939,
+      "min_inertia_eigenvalue": 2.952e-05
+    },
+    {
+      "link": "torso_Link",
+      "mass": 17.44497063,
+      "min_inertia_eigenvalue": 0.12058140817006674
+    },
+    {
+      "link": "torso_shell_Link",
+      "mass": 0.0,
+      "min_inertia_eigenvalue": 0.0
+    },
+    {
+      "link": "imu_in_torso_Link",
+      "mass": 0.02,
+      "min_inertia_eigenvalue": 2.78e-06
+    },
+    {
+      "link": "head_yaw_Link",
+      "mass": 0.56545987,
+      "min_inertia_eigenvalue": 0.0010893286088810893
+    },
+    {
+      "link": "head_pitch_Link",
+      "mass": 1.53479578,
+      "min_inertia_eigenvalue": 0.00889493489386105
+    },
+    {
+      "link": "left_shoulder_pitch_Link",
+      "mass": 1.01944747,
+      "min_inertia_eigenvalue": 0.0009563308104608108
+    },
+    {
+      "link": "left_shoulder_roll_Link",
+      "mass": 0.89048605,
+      "min_inertia_eigenvalue": 0.0011404407194072468
+    },
+    {
+      "link": "left_shoulder_yaw_Link",
+      "mass": 0.99955871,
+      "min_inertia_eigenvalue": 0.0008482760221759098
+    },
+    {
+      "link": "left_elbow_Link",
+      "mass": 0.71204442,
+      "min_inertia_eigenvalue": 0.0005370761451272561
+    },
+    {
+      "link": "left_wrist_roll_Link",
+      "mass": 0.19185994,
+      "min_inertia_eigenvalue": 0.00015118350372576292
+    },
+    {
+      "link": "left_wrist_pitch_Link",
+      "mass": 0.56746364,
+      "min_inertia_eigenvalue": 0.00023344288531070562
+    },
+    {
+      "link": "left_wrist_yaw_Link",
+      "mass": 0.08067756,
+      "min_inertia_eigenvalue": 4.573159839353466e-05
+    },
+    {
+      "link": "left_hand_Link",
+      "mass": 0.2,
+      "min_inertia_eigenvalue": 0.000358312074634072
+    },
+    {
+      "link": "right_shoulder_pitch_Link",
+      "mass": 1.0194192,
+      "min_inertia_eigenvalue": 0.0009562197126197369
+    },
+    {
+      "link": "right_shoulder_roll_Link",
+      "mass": 0.89016898,
+      "min_inertia_eigenvalue": 0.0011416325987594132
+    },
+    {
+      "link": "right_shoulder_yaw_Link",
+      "mass": 0.99859942,
+      "min_inertia_eigenvalue": 0.000848304155538494
+    },
+    {
+      "link": "right_elbow_Link",
+      "mass": 0.71187773,
+      "min_inertia_eigenvalue": 0.0005380530721789945
+    },
+    {
+      "link": "right_wrist_roll_Link",
+      "mass": 0.19185994,
+      "min_inertia_eigenvalue": 0.00015118350372576292
+    },
+    {
+      "link": "right_wrist_pitch_Link",
+      "mass": 0.56746364,
+      "min_inertia_eigenvalue": 0.00023344288531070562
+    },
+    {
+      "link": "right_wrist_yaw_Link",
+      "mass": 0.08067756,
+      "min_inertia_eigenvalue": 4.573159839353466e-05
+    },
+    {
+      "link": "right_hand_Link",
+      "mass": 0.2,
+      "min_inertia_eigenvalue": 0.00035827009187313914
+    },
+    {
+      "link": "imu_in_pelvis_Link",
+      "mass": 0.02,
+      "min_inertia_eigenvalue": 2.78e-06
+    },
+    {
+      "link": "left_hip_pitch_Link",
+      "mass": 1.93710236,
+      "min_inertia_eigenvalue": 0.0021449795636270842
+    },
+    {
+      "link": "left_hip_roll_Link",
+      "mass": 0.83837582,
+      "min_inertia_eigenvalue": 0.002061359238346104
+    },
+    {
+      "link": "left_hip_yaw_Link",
+      "mass": 2.85040475,
+      "min_inertia_eigenvalue": 0.0061743086655934865
+    },
+    {
+      "link": "left_knee_Link",
+      "mass": 5.37308596,
+      "min_inertia_eigenvalue": 0.008302032508039974
+    },
+    {
+      "link": "left_knee_shell_Link",
+      "mass": 0.0,
+      "min_inertia_eigenvalue": 0.0
+    },
+    {
+      "link": "left_ankle_pitch_Link",
+      "mass": 0.12775778,
+      "min_inertia_eigenvalue": 1.627991081013039e-05
+    },
+    {
+      "link": "left_ankle_roll_Link",
+      "mass": 0.747055694,
+      "min_inertia_eigenvalue": 0.0006954322682107592
+    },
+    {
+      "link": "right_hip_pitch_Link",
+      "mass": 1.93952677,
+      "min_inertia_eigenvalue": 0.0021425735939397117
+    },
+    {
+      "link": "right_hip_roll_Link",
+      "mass": 0.8513724,
+      "min_inertia_eigenvalue": 0.0020869122514135157
+    },
+    {
+      "link": "right_hip_yaw_Link",
+      "mass": 2.84867849,
+      "min_inertia_eigenvalue": 0.006159908584571646
+    },
+    {
+      "link": "right_knee_Link",
+      "mass": 5.37090912,
+      "min_inertia_eigenvalue": 0.008281242950508902
+    },
+    {
+      "link": "right_knee_shell_Link",
+      "mass": 0.0,
+      "min_inertia_eigenvalue": 0.0
+    },
+    {
+      "link": "right_ankle_pitch_Link",
+      "mass": 0.12775778,
+      "min_inertia_eigenvalue": 1.627991081013039e-05
+    },
+    {
+      "link": "right_ankle_roll_Link",
+      "mass": 0.747055694,
+      "min_inertia_eigenvalue": 0.0006954296478857089
+    }
+  ],
+  "active_joints_urdf_order": [
+    "waist_yaw_joint",
+    "waist_roll_joint",
+    "waist_pitch_joint",
+    "left_shoulder_pitch_joint",
+    "left_shoulder_roll_joint",
+    "left_shoulder_yaw_joint",
+    "left_elbow_joint",
+    "left_wrist_roll_joint",
+    "left_wrist_pitch_joint",
+    "left_wrist_yaw_joint",
+    "right_shoulder_pitch_joint",
+    "right_shoulder_roll_joint",
+    "right_shoulder_yaw_joint",
+    "right_elbow_joint",
+    "right_wrist_roll_joint",
+    "right_wrist_pitch_joint",
+    "right_wrist_yaw_joint",
+    "left_hip_pitch_joint",
+    "left_hip_roll_joint",
+    "left_hip_yaw_joint",
+    "left_knee_joint",
+    "left_ankle_pitch_joint",
+    "left_ankle_roll_joint",
+    "right_hip_pitch_joint",
+    "right_hip_roll_joint",
+    "right_hip_yaw_joint",
+    "right_knee_joint",
+    "right_ankle_pitch_joint",
+    "right_ankle_roll_joint"
+  ]
+}

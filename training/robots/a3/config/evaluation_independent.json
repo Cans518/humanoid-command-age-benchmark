@@ -1,0 +1,17 @@
+{
+  "motion": "robots/a3/target/motion.npz",
+  "ankle_damping": 1.2,
+  "cases": [
+    {
+      "name": "full0_independent",
+      "start_frame": 0,
+      "steps": 7409
+    }
+  ],
+  "checkpoints": [
+    {
+      "label": "C40blend_confirm",
+      "path": "robots/a3/models/final.pt"
+    }
+  ]
+}

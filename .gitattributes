@@ -3,3 +3,5 @@
 *.md text eol=lf
 *.csv -text
 *.npz binary
+# The training manifest hashes the exact distributed bytes on every platform.
+training/** -text !eol

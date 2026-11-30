@@ -1,0 +1,14 @@
+{
+  "dataset_sha256": "69c3baae80c16d2429db75680d4b0db8b212002d7a5fbe084153be270fc26af9",
+  "checkpoint": "robots/a3/training_inputs/resume.pt",
+  "checkpoint_sha256": "8f5f2c6231681bb218c7bda45e0604b147c3ca8e4ae4f715d434d64740edc010",
+  "trajectory": "E125 independent nominal 0-148.18 s execution used to build this packaged input table",
+  "groups": [
+    "full prefix0-120",
+    "full single120-135",
+    "full ending135-end"
+  ],
+  "normalizer_eps": 0.01,
+  "samples": 7409,
+  "source_frame": "pre-action, one before saved post-action frame"
+}

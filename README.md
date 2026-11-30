@@ -1,4 +1,28 @@
-# Humanoid Command-Age Benchmark
+# A3 and G1 Tai Chi Training and Command-Age Benchmark
+
+Train and evaluate two 29-DOF humanoid policies for the same Tai Chi sequence. The training package contains the original BVH, the 50 Hz reference motions, the last-stage PPO training code and its starting checkpoints, the final policies, and the simulator assets. The MuJoCo benchmark uses these policies to measure how network delays affect tracking.
+
+## Train a policy
+
+Start with a Linux NVIDIA GPU machine and the pinned Isaac Lab environment. The two commands below reproduce the final training stages from the supplied optimizer states. A3 runs 200 PPO updates and blends the output layer. G1 runs 125 updates and exports an ONNX policy. Use a new output directory for each run. [Environment setup](training/environment/README.md) · [中文训练与评估说明](training/README.md)
+
+```sh
+cd training
+mkdir -p runs
+python run.py a3 train --output runs/a3
+python run.py g1 train --output runs/g1
+```
+
+| Asset | A3 | G1 |
+| --- | --- | --- |
+| Training and evaluation code | [A3 source](training/robots/a3/src/) | [G1 source](training/robots/g1/src/) |
+| Robot reference motion and joint order | [A3 targets](training/robots/a3/target/) | [G1 targets](training/robots/g1/target/) |
+| Resume checkpoints and training inputs | [A3 inputs](training/robots/a3/training_inputs/) | [G1 inputs](training/robots/g1/training_inputs/) |
+| Final policies | [PyTorch](training/robots/a3/models/final.pt) | [PyTorch](training/robots/g1/models/final.pt) · [ONNX](training/robots/g1/models/final.onnx) |
+
+Both robot references contain 7,410 frames. Each is expressed in its own joint and body ordering. The original human motion is also included. [Source BVH](training/mocap/2_TaiJi01_Skeleton0.bvh)
+
+## Command-age benchmark
 
 How long can a humanoid track a motion when balance commands arrive late? This benchmark compares three ways to handle stale commands on the AgiBot Expedition A3 and Unitree G1: hold the latest packet, switch to a local copy of the policy, or keep the lower body under local control. Both simulated robots track a 148.18 s Tai Chi sequence with a 50 Hz policy and a 200 Hz physics loop.
 
@@ -37,7 +61,7 @@ Task completion means reaching the last tick within 0.25 m of the reference tors
 
 ## Run new simulations
 
-Physics rollouts and new policy timing measurements require separate access to the locked A3/G1 robot assets, reference motions and checkpoints. With an authorized copy, set `TICPS_ARCHIVE` to its absolute path for the whole-body and timing scripts. Pass that path as the first argument to the fixed-arm script. The replication guide lists input hashes, commands and the original Python 3.8 CPU environment. New outputs go to `experiment/rerun/` when using the documented commands. Figure 1 requires separately authorized video inputs. [Replication guide](experiment/REPRODUCE.txt)
+The whole-body and timing scripts read the assets, motions and weights in `training/`. To use another copy, set `TICPS_ARCHIVE` to its absolute path. The fixed-arm script takes the training directory as its first argument. The replication guide lists input hashes, commands and the original Python 3.8 CPU environment. Figure 1 uses separate video inputs. [Replication guide](experiment/REPRODUCE.txt)
 
 ## Contributing
 
@@ -45,4 +69,4 @@ For a result discrepancy, include the script, Python and dependency versions, an
 
 ## License
 
-The MIT license covers the benchmark software and its documentation. The CSV, JSON and NPZ files are distributed as accompanying research data. [License](LICENSE)
+The MIT license covers the project's own software and documentation. The motions, training inputs, policies and experiment records are distributed as research artifacts. Bundled third-party software and robot assets retain their own notices. [Project license](LICENSE) · [Asset and software notices](training/README.md#来源与验证)

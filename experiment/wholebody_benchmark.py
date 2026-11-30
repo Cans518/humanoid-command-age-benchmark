@@ -26,7 +26,7 @@ import torch
 
 from network_channels import delivery_trace
 
-ARCHIVE = Path(os.environ.get("TICPS_ARCHIVE", Path(__file__).resolve().parents[2] / "A3_G1_TaiJi_Final"))
+ARCHIVE = Path(os.environ.get("TICPS_ARCHIVE", Path(__file__).resolve().parents[1] / "training"))
 OUT_DIR = Path(__file__).resolve().parent / "rerun"
 
 A3_TRACKED = [

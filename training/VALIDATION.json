@@ -1,0 +1,19 @@
+{
+  "scope": "relocated delivery copy on the existing pinned Isaac environment",
+  "a3": {
+    "smoke_environments": 16,
+    "ppo_updates": 1,
+    "optimizer_updates": 10,
+    "finalization_ok": true,
+    "delivered_model_eval_steps": 25,
+    "eval_completed": true
+  },
+  "g1": {
+    "smoke_environments": 16,
+    "ppo_updates": 1,
+    "optimizer_updates": 20,
+    "onnx_export_ok": true,
+    "delivered_model_eval_steps": 25,
+    "eval_completed": true
+  }
+}

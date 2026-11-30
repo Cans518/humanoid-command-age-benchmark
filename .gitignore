@@ -14,3 +14,10 @@ A3_G1_TaiJi_Final/
 *.mp4
 *.zip
 *.tar.gz
+!training/robots/*/models/final.pt
+!training/robots/g1/models/final.onnx
+!training/robots/*/training_inputs/resume.pt
+!training/mocap/2_TaiJi01_Skeleton0.bvh
+/training/.deps/
+/training/runs/
+/runs/

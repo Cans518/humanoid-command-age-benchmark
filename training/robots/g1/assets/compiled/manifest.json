@@ -1,0 +1,13 @@
+{
+  "source": "Official Isaac Lab UrdfConverter called by unmodified original G1FlatEnvCfg",
+  "files_sha256": {
+    "config.yaml": "b4c042b6d20787d2ac66bc926ce1e1fd25c5c77d737bf6c486c4e0499320cf31",
+    "main.usd": "9b0986e3d4dcc3483511f76ffe3c5239a4936b7217b9fcaa57d2721baac12321",
+    ".asset_hash": "dbb1420b860b55f1ab1f05bdcbae3703bd9a4839e60e846d46fe53452f25ddcb",
+    "configuration/main_base.usd": "09a030de1eb3ad527f310a00eb520ad99f8064dbf856797c8877be44e10df402",
+    "configuration/main_physics.usd": "ee9ed3a232e874aceb9db6b0d24c35d781ea8c306a3aad7747ffc992c3ce47d5",
+    "configuration/main_sensor.usd": "cc22250f7e4b68ca06e1255ef9e95a421304c99921df1110dee1a79a069586aa"
+  },
+  "urdf_sha256": "dbc8471004e9b0b85c27a4ebc1f0d90a727c1cf7ca9ef507b805596f2004d64b",
+  "purpose": "Load the exact already-converted USD with the common FileCfg properties preserved; avoid importing the URDF graphics extension during training."
+}
