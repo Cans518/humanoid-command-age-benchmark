@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.wrangler/
+/source/
+/experiment/rerun/
+/experiment/raw_data/*_preview.png
+/experiment/raw_data/video_frames/
+A3_G1_TaiJi_Final/
+*.pt
+*.onnx
+*.bvh
+*.mp4
+*.zip
+*.tar.gz

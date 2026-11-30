@@ -1,0 +1,75 @@
+Communications-Aware Whole-Body Digital Twin and Command-Age Runtime Assurance
+for Networked Humanoid Control
+Supplementary Methods, Raw Data Inventory, and Replication Guide
+
+1. RAW DATA INVENTORY (stored under ./raw_data/ and ./)
+--------------------------------------------------------
+  - raw_data/validation_results.csv        : 12 full 29-DOF floating-base MuJoCo validation runs
+                                             (A3 & G1, initial & exported actors, dv_x in {0, +0.03, -0.03} m/s)
+  - raw_data/delay_sweep_results.csv       : 40 full 29-DOF sustained delay sweep runs
+                                             (A3 & G1, initial & exported actors, d in {0, 20, 40, 60, 80} ms,
+                                              Full-Body Hold vs. Split-Upper placement)
+  - raw_data/network_rta_results.csv       : 800 full 29-DOF stochastic channel & RTA runs
+                                             (A3 & G1 exported actors x 5 industrial channels x 16 paired seeds
+                                              x 5 receiver/placement policies: hold, rta_tau0, rta_tau1,
+                                              rta_tau2, split_upper)
+  - raw_data/timeseries_traces.npz         : 20 selected 50 Hz traces; terminated runs have a shorter valid state history.
+                                             (command age, local trigger flag, torso height/error, tilt,
+                                              wrist/whole-body deviation, torque RMS, positive mechanical power)
+  - raw_data/inference_latency_raw.npz     : 7,409 desktop forward-pass samples for each of four model/backend pairs
+  - raw_data/inference_latency_summary.csv : PyTorch/NumPy summaries and G1 ONNX summary only (no ONNX per-call sample file)
+  - raw_data/summary_report.json           : Aggregated summary statistics directly matching manuscript tables
+  - raw_data/showcase_{traces.npz,meta.json}: two paired cases used for Fig. 5
+  - arm_results.csv                        : 104 reduced 7-DOF fixed-torso A3 left-arm rollouts (contrast baseline)
+
+2. REPLICATION COMMANDS
+-----------------------
+Dependencies:
+  - Physics & Torch environment: Python 3.8.20, MuJoCo 3.1.6, PyTorch 2.1.2 (CPU), NumPy 1.24.4
+  - Plotting & ONNX environment: Python 3.12.9, Matplotlib 3.11.2, ONNX Runtime 1.31.0, Pillow 12.3.0
+  - Physics and new host timing measurements require access to the locked A3/G1 archive.
+    The working tree places it at ../../A3_G1_TaiJi_Final relative to experiment/.
+    After unpacking elsewhere, set TICPS_ARCHIVE to its absolute path for the full-body and latency scripts.
+
+Commands (from this experiment directory):
+  1) Repeat desktop forward-pass timing for PyTorch and NumPy; new files go to ./rerun/:
+       python latency_benchmark.py
+  2) Run the full-body benchmark, then select the paired showcase traces from its results in ./rerun/:
+       python wholebody_benchmark.py
+       python record_showcase_traces.py
+  3) Reduced 7-DOF fixed-torso arm contrast benchmark:
+       python arm_benchmark.py ../../A3_G1_TaiJi_Final rerun
+     If unpacked separately, replace the first argument with the absolute archive path.
+  4) Regenerate manuscript figures under ../source/. Figures 2-6 use inputs in this supplement.
+     Figure 1 additionally needs authorized A3.mp4 and G1.mp4 two directories above the scripts
+     and ffmpeg on PATH, or the eight cached a3_t*/g1_t* PNG frames in raw_data/video_frames/.
+     Video inputs, frame caches and the final Figure 1 PDF are distributed separately from this repository.
+       python make_platform_fig.py
+       python make_arch_fig.py
+       python figures.py
+  5) Print archived aggregate tables (figures.py also checks them against the run files):
+       python print_tables.py
+
+3. VERIFIED INPUT FILE CHECKSUMS (SHA-256, relative to A3_G1_TaiJi_Final/)
+--------------------------------------------------------------------------
+  2d281b8dc2df2fe3bec6156f3f2ac4c354207abe1a53c30ee3a4087dc16e7b6d  robots/a3/models/final.pt
+  8f5f2c6231681bb218c7bda45e0604b147c3ca8e4ae4f715d434d64740edc010  robots/a3/training_inputs/resume.pt
+  60f379656253ad8ce6724b96351314d4ea51fb74298d345210d0f578d461a148  robots/a3/target/motion.npz
+  a85eef849d65105f5c222961589445f94b7d26e1726eba24b4781212423e441a  robots/a3/assets/urdf/a3_089_rigid_foot.urdf
+  e2a9de454bf7ddd0343c803fb23fcbf14005b665d1eb67ec1444ef34eae5cf86  robots/g1/models/final.pt
+  e825d9b2d1bdb8257a6a1925843a2652e5aedd14749bfe30db6e7cf021f3d43e  robots/g1/models/final.onnx
+  431e07c29a7fa69b94f4ceb732c2ea7d634787dad6b363af2bd204c9f97ed848  robots/g1/training_inputs/resume.pt
+  7e6704661153cc0aaabbbb667edd0dd637cca061b884dbce850055b6805558ff  robots/g1/target/motion.npz
+  dbc8471004e9b0b85c27a4ebc1f0d90a727c1cf7ca9ef507b805596f2004d64b  vendor/whole_body_tracking/source/whole_body_tracking/whole_body_tracking/assets/unitree_description/urdf/g1/main.urdf
+  69c3baae80c16d2429db75680d4b0db8b212002d7a5fbe084153be270fc26af9  robots/a3/training_inputs/CURRENT_REPLAY.npz
+
+4. SCOPE AND ASSUMPTIONS
+------------------------
+All communication traces are synthetic application-level arrival/drop schedules quantized
+to the 20 ms (50 Hz) policy tick with ideal uplink and synchronized clocks. The simulated
+foot-floor contacts use 11 capsules and six boxes per A3 foot and seven capsules per G1 foot.
+The rigid floor has friction 1.0; physics runs at 200 Hz (implicitfast integration).
+MuJoCo task completion means reaching 148.18 s under two torso thresholds: 0.25 m absolute
+height error and 0.8 absolute vertical projected-gravity error. The archived Isaac Lab suite
+also applies a separate foot/wrist height criterion. Desktop timing excludes the rest of the
+robot control loop. Physical robot and measured factory-network trials remain future work.

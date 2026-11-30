@@ -1,0 +1,14 @@
+{
+  "a3": {
+    "profile": "ge_wireless",
+    "seed": 3,
+    "hold_surv_s": 65.38,
+    "fail_phase": "single_support"
+  },
+  "g1": {
+    "profile": "urllc_mixed",
+    "seed": 1,
+    "hold_surv_s": 69.62,
+    "fail_phase": "single_support"
+  }
+}
