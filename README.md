@@ -26,7 +26,7 @@ Both robot references contain 7,410 frames. Each is expressed in its own joint a
 
 How long can a humanoid track a motion when balance commands arrive late? This benchmark compares three ways to handle stale commands on the AgiBot Expedition A3 and Unitree G1: hold the latest packet, switch to a local copy of the policy, or keep the lower body under local control. Both simulated robots track a 148.18 s Tai Chi sequence with a 50 Hz policy and a 200 Hz physics loop.
 
-This repository accompanies *Communications-Aware Whole-Body Digital Twin and Command-Age Runtime Assurance for Networked Humanoid Control* by Yuhang Xie, Zhengrong Wang, Liang Li and Haolin Fei. The project website provides an interactive results viewer. [Companion site](https://humanoid-digital-twin-rta-2026.mzees.cn)
+This repository accompanies *Communications-Aware Whole-Body Digital Twin and Command-Age Runtime Assurance for Networked Humanoid Control* by Liang Li, Yuhang Xie, Zhengrong Wang and Haolin Fei. The project website provides an interactive results viewer. [Companion site](https://humanoid-digital-twin-rta-2026.mzees.cn)
 
 ## Reproduce the results from the public data
 
