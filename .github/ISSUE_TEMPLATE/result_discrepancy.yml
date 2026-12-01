@@ -1,0 +1,63 @@
+name: Result Discrepancy
+description: Report a numerical or behavioral difference when reproducing archived MuJoCo, arm, latency, or Isaac Lab results.
+title: "[Discrepancy]: "
+labels: ["reproducibility"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before filing, please confirm that `OPENBLAS_NUM_THREADS=1`, `OMP_NUM_THREADS=1`, and `MKL_NUM_THREADS=1` were set **prior to launching Python** and that `training/SHA256SUMS` passes with 0 mismatches.
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Robot Platform
+      options:
+        - AgiBot Expedition A3 (29-DOF)
+        - Unitree G1 (29-DOF + balance proxy)
+        - AgiBot A3 7-DOF Fixed-Torso Arm
+        - Desktop CPU Latency Benchmark
+        - Both A3 & G1
+    validations:
+      required: true
+  - type: dropdown
+    id: suite
+    attributes:
+      label: Benchmark Suite
+      options:
+        - Validation (0 ms, dv_x)
+        - Sustained Delay Sweep (0-80 ms)
+        - Stochastic Channels & RTA (800 runs)
+        - Fixed-Torso Arm Baseline (104 runs)
+        - Desktop CPU Inference Latency
+        - Isaac Lab Training / Evaluation
+    validations:
+      required: true
+  - type: input
+    id: config
+    attributes:
+      label: Channel Profile, Receiver & Seed
+      placeholder: "e.g., ge_wireless, rta_tau1, seed=3"
+    validations:
+      required: true
+  - type: textarea
+    id: delta
+    attributes:
+      label: Observed vs. Archived Values
+      description: Include the exact metric delta compared to `experiment/raw_data/summary_report.json` or `print_tables.py`.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Determinism Checklist
+      options:
+        - label: Single-threaded BLAS env vars (`OPENBLAS/OMP/MKL_NUM_THREADS=1`) were exported before Python startup.
+        - label: "`training/SHA256SUMS` verified with 0 mismatches."
+        - label: Pinned dependency versions match `docs/REPRODUCTION.md`.
+  - type: textarea
+    id: hardware
+    attributes:
+      label: Hardware & Runtime Details
+      placeholder: "CPU / GPU model, OS, Python version, MuJoCo / PyTorch / NumPy versions"
+    validations:
+      required: true

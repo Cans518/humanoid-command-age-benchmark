@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Interactive Companion Website
+    url: https://humanoid-digital-twin-rta-2026.mzees.cn
+    about: Explore synchronized A3 & G1 demos and interactive 50 Hz telemetry charts.
+  - name: Permanent Zenodo Archive (DOI)
+    url: https://doi.org/10.5281/zenodo.24693296
+    about: Access the immutable archived release and citation metadata.
+  - name: Reproduction & Technical Docs
+    url: https://github.com/Cans518/humanoid-command-age-benchmark/blob/main/docs/REPRODUCTION.md
+    about: Read environment lockfiles, deterministic BLAS pinning, and SHA-256 verification steps.

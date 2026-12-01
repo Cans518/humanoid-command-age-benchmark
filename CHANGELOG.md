@@ -2,6 +2,27 @@
 
 All notable changes to this repository are documented in this file.
 
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [Unreleased]
+
+### Added
+- **Open-source repository governance & templates**:
+  - Added [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md), and [`SECURITY.md`](SECURITY.md).
+  - Added structured GitHub YAML Issue Forms (`.github/ISSUE_TEMPLATE/bug_report.yml`, `result_discrepancy.yml`, `feature_request.yml`, `config.yml`), [`PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md), and [`.github/dependabot.yml`](.github/dependabot.yml).
+- **Structured documentation hub (`docs/`)**:
+  - Added [`docs/REPRODUCTION.md`](docs/REPRODUCTION.md), [`docs/BENCHMARK_SPEC.md`](docs/BENCHMARK_SPEC.md), and [`docs/DATASET_CARD.md`](docs/DATASET_CARD.md).
+  - Added custom SVG repository hero banner (`docs/assets/banner.svg`) and expanded figure previews (`docs/figures/timeseries.png`, `docs/figures/support_latency.png`).
+  - Added bilingual Chinese landing page [`README_zh-CN.md`](README_zh-CN.md).
+- **Developer & researcher ergonomics**:
+  - Added [`pyproject.toml`](pyproject.toml), [`Makefile`](Makefile), and [`.editorconfig`](.editorconfig) for one-command local verification (`make verify`).
+- **Companion website source (`website/`)**:
+  - Added zero-dependency companion portal HTML/CSS/Canvas 2D JS, Cloudflare Worker header middleware, and sanitized `wrangler.example.jsonc` template alongside refined interactive telemetry charts and responsive layout.
+
+### Changed
+- Upgraded [`.github/workflows/verify.yml`](.github/workflows/verify.yml) to also validate archived JSON manifests and verify all 210 `training/SHA256SUMS` checksums on every push and pull request.
+- Redesigned [`README.md`](README.md) with hero banner, Mermaid system overview diagram, collapsible figure gallery, documentation hub, and GitHub-native alert callouts.
+
 ## [v1.0.0] - 2026-12-01
 
 ### Added

@@ -21,3 +21,6 @@ A3_G1_TaiJi_Final/
 /training/.deps/
 /training/runs/
 /runs/
+/website/wrangler.jsonc
+/website/public/media/
+/website/public/figures/

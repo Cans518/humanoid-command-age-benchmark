@@ -1,0 +1,65 @@
+[project]
+name = "humanoid-command-age-benchmark"
+version = "1.0.0"
+description = "Communications-aware 29-DOF humanoid MuJoCo digital twin, command-age runtime assurance (RTA) benchmark, and Isaac Lab Tai Chi training package for AgiBot Expedition A3 and Unitree G1."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.8"
+authors = [
+  { name = "Liang Li", email = "liliang@zjvtit.edu.cn" },
+  { name = "Yuhang Xie", email = "xiemaths@shu.edu.cn" },
+  { name = "Zhengrong Wang", email = "s2961838@ed.ac.uk" },
+  { name = "Haolin Fei", email = "haolin.fei@ieee.org" },
+]
+keywords = [
+  "humanoid-robots",
+  "digital-twin",
+  "age-of-information",
+  "runtime-assurance",
+  "networked-control-systems",
+  "cyber-physical-systems",
+  "mujoco",
+  "isaac-lab",
+  "whole-body-control",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3.8",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Scientific/Engineering :: Physics",
+]
+
+[project.optional-dependencies]
+verify = [
+  "numpy==2.5.4",
+  "matplotlib==3.11.2",
+  "pillow==12.3.0",
+]
+physics = [
+  "mujoco==3.1.6",
+  "torch==2.1.2",
+  "numpy==1.24.4",
+]
+dev = [
+  "ruff>=0.8.0",
+]
+
+[project.urls]
+Homepage = "https://humanoid-digital-twin-rta-2026.mzees.cn"
+Repository = "https://github.com/Cans518/humanoid-command-age-benchmark"
+Issues = "https://github.com/Cans518/humanoid-command-age-benchmark/issues"
+Changelog = "https://github.com/Cans518/humanoid-command-age-benchmark/blob/main/CHANGELOG.md"
+Zenodo = "https://doi.org/10.5281/zenodo.24693296"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 110
+extend-exclude = ["training/vendor", "source", "experiment/rerun"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = ["E501"]

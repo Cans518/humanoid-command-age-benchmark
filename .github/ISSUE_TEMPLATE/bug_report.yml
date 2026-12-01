@@ -1,0 +1,42 @@
+name: Bug Report
+description: Report a script crash, environment setup failure, or broken documentation link.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a bug! For scientific metric or rollout differences against archived tables, please use the **Result Discrepancy** template instead.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Description
+      description: Concise description of the issue and expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      description: Exact command(s) and working directory.
+      placeholder: |
+        cd experiment
+        python figures.py
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error Output / Traceback
+      render: shell
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      description: OS, Python version, and key package versions (numpy, mujoco, torch, matplotlib, isaaclab).
+      placeholder: |
+        - OS: Ubuntu 22.04 / Windows 11
+        - Python: 3.12.9
+        - Packages: numpy==2.5.4, matplotlib==3.11.2
+    validations:
+      required: true

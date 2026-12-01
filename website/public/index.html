@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Communications-Aware Whole-Body Digital Twin &amp; Command-Age RTA | IEEE T-ICPS Companion</title>
+  <meta name="description" content="Interactive companion site for Communications-Aware Whole-Body Digital Twin and Command-Age Runtime Assurance for Networked Humanoid Control (AgiBot Expedition A3 & Unitree G1).">
+  <meta name="citation_doi" content="10.5281/zenodo.24693296">
+  <meta name="theme-color" content="#165682">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Communications-Aware Whole-Body Digital Twin &amp; Command-Age RTA">
+  <meta property="og:description" content="Interactive 50 Hz MuJoCo telemetry, synchronized AgiBot Expedition A3 &amp; Unitree G1 demos, and command-age runtime assurance benchmark (852 full-body + 104 arm rollouts).">
+  <meta property="og:url" content="https://humanoid-digital-twin-rta-2026.mzees.cn/">
+  <meta property="og:image" content="https://humanoid-digital-twin-rta-2026.mzees.cn/figures/control_loop.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Communications-Aware Whole-Body Digital Twin &amp; Command-Age RTA">
+  <meta name="twitter:description" content="Interactive 50 Hz telemetry and dual-platform humanoid command-age RTA benchmark for AgiBot A3 and Unitree G1.">
+  <meta name="twitter:image" content="https://humanoid-digital-twin-rta-2026.mzees.cn/figures/control_loop.png">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230e3f61'/%3E%3Cstop offset='1' stop-color='%231d6fa5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='ui-monospace,monospace' font-size='26' font-weight='800' fill='%23ffffff'%3EDT%3C/text%3E%3C/svg%3E">
+  <link rel="canonical" href="https://humanoid-digital-twin-rta-2026.mzees.cn/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">DT</span>
+        <span class="brand-text">
+          <span class="brand-title">Networked Humanoid ICPS</span>
+          <span class="brand-sub">IEEE T-ICPS Companion</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#demos">Demo Videos</a></li>
+          <li><a href="#interactive-lab">Interactive Lab</a></li>
+          <li><a href="#figures">Figures</a></li>
+          <li><a href="#guidelines">Guidelines</a></li>
+          <li><a href="#reproducibility">Reproducibility</a></li>
+          <li class="nav-ext-item">
+            <a class="nav-github" href="https://github.com/Cans518/humanoid-command-age-benchmark" target="_blank" rel="noopener noreferrer">
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+              </svg>
+              <span>GitHub</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle navigation menu">
+        <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+        <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <div class="container">
+        <ul class="mobile-nav-links">
+          <li><a href="#overview">01 &middot; Overview &amp; Architecture</a></li>
+          <li><a href="#demos">02 &middot; Synchronized Demo Videos</a></li>
+          <li><a href="#interactive-lab">03 &middot; Interactive Data Lab</a></li>
+          <li><a href="#figures">04 &middot; Manuscript Figures</a></li>
+          <li><a href="#guidelines">05 &middot; Commissioning Guidelines</a></li>
+          <li><a href="#reproducibility">06 &middot; Reproducibility &amp; Scope</a></li>
+          <li><a href="https://doi.org/10.5281/zenodo.24693296" target="_blank" rel="noopener noreferrer">Zenodo Archive (DOI) &nearr;</a></li>
+          <li><a href="https://github.com/Cans518/humanoid-command-age-benchmark" target="_blank" rel="noopener noreferrer">GitHub Repository &nearr;</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <!-- HERO -->
+    <section id="top" class="hero">
+      <div class="container hero-inner">
+        <div class="venue-pill">
+          <span class="venue-dot" aria-hidden="true"></span>
+          <span>IEEE T-ICPS Special Collection &middot; Embodied AI based Industrial Cyber-Physical Systems</span>
+        </div>
+
+        <h1>Communications-Aware Whole-Body Digital Twin and Command-Age Runtime Assurance for Networked Humanoid Control</h1>
+
+        <ul class="hero-authors" aria-label="Authors">
+          <li>Liang Li<sup>1*</sup></li>
+          <li>Yuhang Xie<sup>2</sup></li>
+          <li>Zhengrong Wang<sup>3</sup></li>
+          <li>Haolin Fei<sup>4*</sup></li>
+        </ul>
+
+        <div class="hero-affils">
+          <ul class="affil-line" aria-label="Affiliations">
+            <li><sup>1</sup>Zhejiang Institute of Communications &amp; China Jiliang University</li>
+            <li><sup>2</sup>Shanghai University</li>
+            <li><sup>3</sup>The University of Edinburgh</li>
+            <li><sup>4</sup>Southwest Jiaotong University</li>
+          </ul>
+          <p class="corr-line">
+            <span><sup>*</sup>Corresponding authors:</span>
+            <span>Liang Li (<a href="mailto:liliang@zjvtit.edu.cn"><code>liliang@zjvtit.edu.cn</code></a>)</span>
+            <span>&amp;</span>
+            <span>Haolin Fei (<a href="mailto:haolin.fei@ieee.org"><code>haolin.fei@ieee.org</code></a>)</span>
+          </p>
+        </div>
+
+        <p class="hero-subtitle">
+          A communications-aware 29-DOF floating-base MuJoCo digital twin and command-age runtime assurance benchmark linking industrial network timing to whole-body humanoid balance. Task completion denotes reaching 148.18 s under two torso thresholds: absolute height error &le; 0.25 m and vertical projected-gravity error &le; 0.8.
+        </p>
+
+        <div class="hero-meta-pills" aria-label="Benchmark specification summary">
+          <span class="meta-pill meta-a3">
+            <span class="meta-dot" aria-hidden="true"></span>
+            <span><strong>AgiBot Expedition A3</strong> &middot; 58.0 kg, 160-D obs</span>
+          </span>
+          <span class="meta-pill meta-g1">
+            <span class="meta-dot" aria-hidden="true"></span>
+            <span><strong>Unitree G1</strong> &middot; 33.3 kg, 164-D obs incl. 4-D CoM balance proxy</span>
+          </span>
+          <span class="meta-pill meta-seq">
+            <span><strong>148.18 s</strong> &middot; 7,409 ticks @ 50 Hz</span>
+          </span>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#interactive-lab">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>
+            </svg>
+            <span>Explore Benchmark Results</span>
+          </a>
+          <a class="btn btn-secondary" href="#demos">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/>
+            </svg>
+            <span>Watch A3 vs. G1 Demos</span>
+          </a>
+          <a class="btn btn-doi" href="https://doi.org/10.5281/zenodo.24693296" target="_blank" rel="noopener noreferrer" title="Permanent Zenodo Archive DOI">
+            <span class="doi-prefix">DOI</span>
+            <span class="doi-code">10.5281/zenodo.24693296</span>
+          </a>
+          <a class="btn" href="https://github.com/Cans518/humanoid-command-age-benchmark" target="_blank" rel="noopener noreferrer">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+            </svg>
+            <span>GitHub</span>
+          </a>
+          <a class="btn" href="/data/benchmark_data.json" download="networked_humanoid_rta_data.json">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+            </svg>
+            <span>Verified JSON</span>
+          </a>
+        </div>
+
+        <div class="kpi-grid" aria-label="Headline experimental results">
+          <article class="kpi-card kpi-blue">
+            <div class="kpi-label">Closed-Loop Physics Scale</div>
+            <div class="kpi-value accent-blue">852 + 104</div>
+            <p class="kpi-desc">Full 29-DOF floating-base MuJoCo rollouts contrasted against 7-DOF fixed-torso arm baselines (zero-shot from Isaac Lab).</p>
+          </article>
+          <article class="kpi-card kpi-red">
+            <div class="kpi-label">Mean Power at 80 ms Delay</div>
+            <div class="kpi-value accent-red">16.6&times;&ndash;86&times;</div>
+            <p class="kpi-desc">Over surviving windows (1.10 s A3, 2.60 s G1) vs. full zero-delay baselines; A3 peaks at 108&times; at 60 ms.</p>
+          </article>
+          <article class="kpi-card kpi-green">
+            <div class="kpi-label">Desktop CPU Forward Pass</div>
+            <div class="kpi-value accent-green">0.09&ndash;0.32 ms</div>
+            <p class="kpi-desc">P99.9 single-actor evaluation on an AMD64 host. Observation assembly, network I/O, and 200 Hz servos lie outside the timer.</p>
+          </article>
+          <article class="kpi-card kpi-amber">
+            <div class="kpi-label">Planned Single-Support Enrichment</div>
+            <div class="kpi-value accent-amber">3.85&times; / 1.16&times;</div>
+            <p class="kpi-desc">Pooled across all five receivers (35/105 A3 and 6/43 G1 stops); uncompensated Hold alone gives 3.30&times; on A3 and 0.88&times; on G1.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- OVERVIEW & ABSTRACT -->
+    <section id="overview" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker"><span class="kicker-num">01</span><span>Cyber-Physical Motivation &amp; Architecture</span></div>
+            <h2>Bridging Embodied Humanoid Dynamics &amp; Industrial Communications</h2>
+          </div>
+        </div>
+
+        <div class="abstract-card">
+          <div class="abstract-eyebrow">Abstract &amp; Evaluation Contract</div>
+          <p>
+            Offloading 50 Hz learned whole-body humanoid control over industrial networks directly couples command age, jitter, and burst loss to bipedal balance. Across 852 MuJoCo rollouts on AgiBot Expedition A3 and Unitree G1 executing a 148.18 s Tai Chi excitation sequence, task completion denotes reaching the final tick under two torso thresholds (height error &le; 0.25 m; vertical projected-gravity error &le; 0.8). The archived Isaac Lab evaluator additionally enforces 0.25 m vertical tolerances on the feet and wrists; those end-effector checks are separated explicitly because the nominal 0 ms G1 MuJoCo trajectory crosses the archived right-wrist tolerance at 126.80 s while remaining within both torso envelopes through 148.18 s.
+          </p>
+        </div>
+
+        <div class="platform-grid">
+          <article class="spec-card spec-a3">
+            <div class="spec-card-head">
+              <h3>
+                <span class="platform-dot dot-a3" aria-hidden="true"></span>
+                <span>AgiBot Expedition A3</span>
+              </h3>
+              <span class="badge badge-blue">58.0 kg &middot; 160-D Obs</span>
+            </div>
+            <dl class="spec-list">
+              <div class="spec-row"><dt>Kinematics / Plant</dt><dd>29&nbsp;DOF floating-base, 11 capsules &amp; 6 boxes/foot</dd></div>
+              <div class="spec-row"><dt>Policy Actor</dt><dd>MLP (512, 256, 128) ELU &rarr; 29 PD targets @&nbsp;50&nbsp;Hz</dd></div>
+              <div class="spec-row"><dt>Sim-to-Sim 0&nbsp;ms</dt><dd>148.18&nbsp;s, E<sub>w</sub>&nbsp;=&nbsp;220.6&nbsp;mm, E<sub>p</sub>&nbsp;=&nbsp;60.7&nbsp;mm, E<sub>q</sub>&nbsp;=&nbsp;0.255&nbsp;rad</dd></div>
+              <div class="spec-row"><dt>Nominal Power / Jitter</dt><dd>P<sub>+</sub>&nbsp;=&nbsp;38.3&nbsp;W, &Delta;&tau; RMS&nbsp;=&nbsp;3.16&nbsp;N&middot;m/tick</dd></div>
+              <div class="spec-row"><dt>Desktop CPU P99.9</dt><dd>0.093&nbsp;ms (NumPy-1T) / 0.227&nbsp;ms (PyTorch-1T)</dd></div>
+              <div class="spec-row"><dt>Torso stops (5 pooled)</dt><dd>105 falls (33.3% in 8.7% interior SS&nbsp;=&nbsp;3.85&times;)</dd></div>
+            </dl>
+          </article>
+
+          <article class="spec-card spec-g1">
+            <div class="spec-card-head">
+              <h3>
+                <span class="platform-dot dot-g1" aria-hidden="true"></span>
+                <span>Unitree G1 (+Balance Proxy)</span>
+              </h3>
+              <span class="badge badge-terracotta">33.3 kg &middot; 164-D Obs</span>
+            </div>
+            <dl class="spec-list">
+              <div class="spec-row"><dt>Kinematics / Plant</dt><dd>29&nbsp;DOF floating-base, 7 sole capsules/foot</dd></div>
+              <div class="spec-row"><dt>Policy Actor</dt><dd>MLP (512, 256, 128) ELU + 4-D CoM-to-support adapter</dd></div>
+              <div class="spec-row"><dt>Sim-to-Sim 0&nbsp;ms</dt><dd>148.18&nbsp;s, E<sub>w</sub>&nbsp;=&nbsp;345.4&nbsp;mm, E<sub>p</sub>&nbsp;=&nbsp;45.0&nbsp;mm, E<sub>q</sub>&nbsp;=&nbsp;0.131&nbsp;rad</dd></div>
+              <div class="spec-row"><dt>Nominal Power / Jitter</dt><dd>P<sub>+</sub>&nbsp;=&nbsp;17.9&nbsp;W, &Delta;&tau; RMS&nbsp;=&nbsp;1.18&nbsp;N&middot;m/tick</dd></div>
+              <div class="spec-row"><dt>Desktop CPU P99.9</dt><dd>0.124&nbsp;ms (ONNXRT-1T) / 0.165&nbsp;ms (NumPy-1T)</dd></div>
+              <div class="spec-row"><dt>Torso stops (5 pooled)</dt><dd>43 falls (&minus;59%; 14.0% in 12.0% interior SS&nbsp;=&nbsp;1.16&times;)</dd></div>
+            </dl>
+          </article>
+        </div>
+
+        <figure class="arch-banner">
+          <button type="button" class="arch-banner-btn fig-trigger" data-fig-index="1" data-fig-src="/figures/control_loop.png" data-fig-title="Fig. 2 &mdash; Cyber-Physical Control &amp; RTA Architecture" data-fig-cap="Three-tier edge compute, timestamped industrial network fabric, and onboard command-age RTA / spatial split control driving 200 Hz PD servos on the 29-DOF MuJoCo digital twin.">
+            <span class="zoom-chip" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>
+              <span>Inspect full size</span>
+            </span>
+            <img src="/figures/control_loop.png" alt="Three-tier cyber-physical architecture diagram connecting edge policy, industrial network fabric, onboard RTA and split control, and 29-DOF MuJoCo plant" width="1517" height="612" fetchpriority="high">
+          </button>
+          <figcaption class="arch-banner-cap">
+            <span class="cap-tag">Fig. 2</span>
+            <span><strong>Simulated control loop.</strong> The edge actor runs at 50 Hz. A receiver holds the freshest packet, switches to the identical local policy when command age exceeds a threshold, or keeps the 15 lower-body and waist outputs fresh while networking 14 arm outputs.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- SYNCHRONIZED DEMO VIDEOS -->
+    <section id="demos" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker"><span class="kicker-num">02</span><span>Whole-Body Excitation Workload</span></div>
+            <h2>Synchronized Dual-Platform Execution Demos (148.18 s)</h2>
+            <p class="section-lead">
+              Archived Isaac Lab acceptance renders of both 29-DOF humanoids executing the identical 7,409-tick Tai Chi choreography. Use the synchronized transport controls or jump directly to the four audited balance regimes examined in Fig. 1.
+            </p>
+          </div>
+        </div>
+
+        <div class="video-deck" role="region" aria-label="Synchronized video controls">
+          <div class="video-toolbar">
+            <div class="toolbar-group toolbar-transport">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-sync-play">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                <span>Play Sync</span>
+              </button>
+              <button type="button" class="btn btn-sm" id="btn-sync-pause">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+                <span>Pause</span>
+              </button>
+              <button type="button" class="btn btn-sm" id="btn-sync-reset">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                <span>0:00</span>
+              </button>
+              <label for="sync-speed" class="sr-only">Playback speed</label>
+              <select id="sync-speed" class="btn btn-sm speed-select" aria-label="Playback speed">
+                <option value="0.5">0.5&times;</option>
+                <option value="1" selected>1.0&times;</option>
+                <option value="1.5">1.5&times;</option>
+                <option value="2">2.0&times;</option>
+              </select>
+              <span class="time-readout" id="sync-time" aria-live="off">00:00.0 / 02:28.2</span>
+            </div>
+
+            <div class="toolbar-group toolbar-regimes" aria-label="Jump to balance regime">
+              <span class="toolbar-label">Regime:</span>
+              <button type="button" class="phase-chip" data-jump="10" aria-pressed="false"><span class="chip-time">0:10</span> Double-Support</button>
+              <button type="button" class="phase-chip" data-jump="37" aria-pressed="false"><span class="chip-time">0:37</span> Transition</button>
+              <button type="button" class="phase-chip" data-jump="75" aria-pressed="false"><span class="chip-time">1:15</span> Weight Shift</button>
+              <button type="button" class="phase-chip" data-jump="126" aria-pressed="false"><span class="chip-time">2:06</span> Single-Leg</button>
+            </div>
+          </div>
+          <div class="video-sync-bar" id="video-sync-bar" role="slider" tabindex="0" aria-label="Synchronized video timeline" aria-valuemin="0" aria-valuemax="148.2" aria-valuenow="0" aria-valuetext="00:00.0 of 02:28.2">
+            <div class="video-sync-fill" id="sync-progress-fill"></div>
+            <span class="sync-marker" style="--pos: 6.75%" aria-hidden="true"></span>
+            <span class="sync-marker" style="--pos: 24.97%" aria-hidden="true"></span>
+            <span class="sync-marker" style="--pos: 50.61%" aria-hidden="true"></span>
+            <span class="sync-marker" style="--pos: 85.03%" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="video-grid">
+          <article class="video-card video-card-a3">
+            <div class="video-card-header">
+              <h3>
+                <span class="platform-dot dot-a3" aria-hidden="true"></span>
+                <span>AgiBot Expedition A3 (58.0 kg, 29 DOF)</span>
+              </h3>
+              <span class="badge badge-blue">160-D Baseline Policy</span>
+            </div>
+            <div class="video-split-labels" aria-hidden="true">
+              <span>Executed Physics Rollout</span>
+              <span>Retargeted Reference Motion</span>
+            </div>
+            <div class="video-frame">
+              <video id="vid-a3" controls muted playsinline preload="metadata" width="960" height="512" poster="/media/a3_poster.jpg">
+                <source src="/media/a3_demo.mp4" type="video/mp4">
+                Your browser does not support HTML5 video playback.
+              </video>
+            </div>
+            <div class="video-card-foot">
+              Nominal world-frame tracking error was <strong>220.6 mm</strong> in MuJoCo and 211.0 mm in the separate single-environment Isaac Lab run.
+            </div>
+          </article>
+
+          <article class="video-card video-card-g1">
+            <div class="video-card-header">
+              <h3>
+                <span class="platform-dot dot-g1" aria-hidden="true"></span>
+                <span>Unitree G1 (33.3 kg, 29 DOF)</span>
+              </h3>
+              <span class="badge badge-terracotta">164-D (incl. 4-D CoM Proxy)</span>
+            </div>
+            <div class="video-split-labels" aria-hidden="true">
+              <span>Executed Physics Rollout</span>
+              <span>Retargeted Reference Motion</span>
+            </div>
+            <div class="video-frame">
+              <video id="vid-g1" controls muted playsinline preload="metadata" width="960" height="512" poster="/media/g1_poster.jpg">
+                <source src="/media/g1_demo.mp4" type="video/mp4">
+                Your browser does not support HTML5 video playback.
+              </video>
+            </div>
+            <div class="video-card-foot">
+              Nominal pelvis-relative error was <strong>45.0 mm</strong> in MuJoCo. G1 Split met the torso criteria at 80 ms arm delay with 410.8 mm wrist deviation from its fresh-command baseline.
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE CYBER-PHYSICAL DATA LAB -->
+    <section id="interactive-lab" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker"><span class="kicker-num">03</span><span>Interactive Cyber-Physical Data Explorer</span></div>
+            <h2>Inspect Selected Traces and Receiver Results</h2>
+            <p class="section-lead">
+              Live interactive charts rendered directly from verified archived MuJoCo and desktop CPU benchmark exports (selected traces and aggregated statistics).
+            </p>
+          </div>
+        </div>
+
+        <div class="lab-shell">
+          <div class="lab-tabs-wrap">
+            <div class="lab-tabs" role="tablist" aria-label="Interactive analysis views">
+              <button type="button" class="lab-tab" role="tab" id="tab-wave" data-panel="panel-wave" aria-selected="true" tabindex="0">
+                <span class="tab-idx" aria-hidden="true">01</span>
+                <span>50 Hz Threshold Traces</span>
+              </button>
+              <button type="button" class="lab-tab" role="tab" id="tab-channel" data-panel="panel-channel" aria-selected="false" tabindex="-1">
+                <span class="tab-idx" aria-hidden="true">02</span>
+                <span>Channels &amp; Fallback (800 Runs)</span>
+              </button>
+              <button type="button" class="lab-tab" role="tab" id="tab-delay" data-panel="panel-delay" aria-selected="false" tabindex="-1">
+                <span class="tab-idx" aria-hidden="true">03</span>
+                <span>Delay Cliff vs. Fixed Arm</span>
+              </button>
+              <button type="button" class="lab-tab" role="tab" id="tab-support" data-panel="panel-support" aria-selected="false" tabindex="-1">
+                <span class="tab-idx" aria-hidden="true">04</span>
+                <span>Support &amp; Desktop Latency</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- PANEL 1: 50 Hz WAVEFORM INSPECTOR -->
+          <div class="lab-panel" role="tabpanel" id="panel-wave" aria-labelledby="tab-wave">
+            <div class="lab-panel-inner">
+              <div class="controls-row">
+                <div class="segmented" role="group" aria-label="Select collapse scenario">
+                  <button type="button" class="seg-btn" data-scenario="a3_ge" aria-pressed="true">AgiBot A3 &middot; Gilbert-Elliott (Seed 3)</button>
+                  <button type="button" class="seg-btn" data-scenario="g1_urllc" aria-pressed="false">Unitree G1 &middot; 5G URLLC Mixed (Seed 1)</button>
+                </div>
+                <div class="toggle-pills" role="group" aria-label="Toggle policy traces">
+                  <button type="button" class="toggle-pill" data-trace="hold" aria-pressed="true"><span class="swatch"></span>Pure Edge Hold</button>
+                  <button type="button" class="toggle-pill" data-trace="rta_tau1" aria-pressed="true"><span class="swatch"></span>RTA &tau; &le; 1</button>
+                  <button type="button" class="toggle-pill" data-trace="rta_tau0" aria-pressed="true"><span class="swatch"></span>RTA &tau; = 0</button>
+                  <button type="button" class="toggle-pill" data-trace="split_upper" aria-pressed="true"><span class="swatch"></span>Split Upper</button>
+                </div>
+              </div>
+
+              <div class="telemetry-bar" aria-live="off">
+                <div class="tele-cell"><div class="k">Tick end</div><div class="v" id="rd-time">&mdash;</div></div>
+                <div class="tele-cell"><div class="k">Planned support</div><div class="v" id="rd-support">&mdash;</div></div>
+                <div class="tele-cell"><div class="k">Age at tick start <span class="sym">A<sub>k</sub></span></div><div class="v" id="rd-age">&mdash;</div></div>
+                <div class="tele-cell tele-hold"><div class="k">Hold <span class="sym">|&Delta;z| / P<sub>+</sub></span></div><div class="v" id="rd-hold">&mdash;</div></div>
+                <div class="tele-cell tele-rta1"><div class="k">RTA <span class="sym">&tau;&le;1 |&Delta;z| / P<sub>+</sub></span></div><div class="v" id="rd-rta1">&mdash;</div></div>
+                <div class="tele-cell tele-split"><div class="k">Split <span class="sym">|&Delta;z| / P<sub>+</sub></span></div><div class="v" id="rd-split">&mdash;</div></div>
+              </div>
+
+              <div class="canvas-wrap">
+                <div class="canvas-scroll">
+                  <canvas id="canvas-wave" class="canvas-interactive" width="1060" height="494" aria-label="50 Hz telemetry chart comparing command age, torso height error, and positive mechanical power"></canvas>
+                </div>
+                <div class="scrubber-row">
+                  <label for="wave-scrubber" class="scrubber-label">Inspect tick</label>
+                  <div class="scrubber-step-btns">
+                    <button type="button" class="step-btn" id="btn-tick-prev" aria-label="Previous 20 ms tick">&minus;20ms</button>
+                    <button type="button" class="step-btn" id="btn-tick-next" aria-label="Next 20 ms tick">+20ms</button>
+                  </div>
+                  <input type="range" id="wave-scrubber" class="styled-range" min="0" max="774" value="500">
+                  <span class="scrubber-hint" id="scrubber-hint">Drag slider or hover chart for 50 Hz values</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 2: STOCHASTIC CHANNELS & PARETO -->
+          <div class="lab-panel" role="tabpanel" id="panel-channel" aria-labelledby="tab-channel" hidden="until-found">
+            <div class="lab-panel-inner">
+              <div class="controls-row">
+                <div class="segmented" role="group" aria-label="Select robot platform">
+                  <button type="button" class="seg-btn" data-ch-robot="a3" aria-pressed="true">AgiBot Expedition A3 (58.0 kg)</button>
+                  <button type="button" class="seg-btn" data-ch-robot="g1" aria-pressed="false">Unitree G1 (33.3 kg, +bal.)</button>
+                </div>
+                <div class="segmented" role="group" aria-label="Select channel profile">
+                  <button type="button" class="seg-btn" data-ch-prof="spaced_5pct" aria-pressed="false">Spaced 5%</button>
+                  <button type="button" class="seg-btn" data-ch-prof="burst_5pct" aria-pressed="false">Burst 5%</button>
+                  <button type="button" class="seg-btn" data-ch-prof="tsn_jitter" aria-pressed="false">TSN Jitter</button>
+                  <button type="button" class="seg-btn" data-ch-prof="urllc_mixed" aria-pressed="true">5G URLLC Mixed</button>
+                  <button type="button" class="seg-btn" data-ch-prof="ge_wireless" aria-pressed="false">Gilbert-Elliott</button>
+                </div>
+              </div>
+
+              <div class="two-col-lab two-col-channel">
+                <div class="lab-col">
+                  <div class="table-scroll">
+                    <table class="data-table" id="channel-table">
+                      <thead>
+                        <tr>
+                          <th>Receiver / Placement</th>
+                          <th>Comp. (/16)</th>
+                          <th>Med. <span class="sym">T<sub>surv</sub></span></th>
+                          <th>Local RTA</th>
+                          <th><span class="sym">D<sub>wb</sub></span> (mm)</th>
+                          <th><span class="sym">P<sub>+</sub></span> (W)</th>
+                        </tr>
+                      </thead>
+                      <tbody></tbody>
+                    </table>
+                  </div>
+                  <div class="insight-callout" id="channel-insight"></div>
+                </div>
+                <div class="lab-col">
+                  <div class="canvas-wrap">
+                    <canvas id="canvas-pareto" width="520" height="350" aria-label="Torso completion versus local policy call fraction"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 3: DELAY SWEEP CLIFF VS FIXED ARM -->
+          <div class="lab-panel" role="tabpanel" id="panel-delay" aria-labelledby="tab-delay" hidden="until-found">
+            <div class="lab-panel-inner">
+              <div class="delay-control-bar">
+                <div class="delay-control-head">
+                  <label for="delay-slider" class="delay-title">Sustained Command Delay</label>
+                  <span id="delay-label" class="delay-badge">40 ms (2 ticks)</span>
+                </div>
+                <div class="delay-slider-wrap">
+                  <input type="range" id="delay-slider" class="styled-range" min="0" max="4" step="1" value="2">
+                  <div class="delay-stops" role="group" aria-label="Quick delay stops">
+                    <button type="button" class="delay-stop" data-delay-idx="0" aria-pressed="false">0 ms</button>
+                    <button type="button" class="delay-stop" data-delay-idx="1" aria-pressed="false">20 ms</button>
+                    <button type="button" class="delay-stop" data-delay-idx="2" aria-pressed="true">40 ms</button>
+                    <button type="button" class="delay-stop" data-delay-idx="3" aria-pressed="false">60 ms</button>
+                    <button type="button" class="delay-stop" data-delay-idx="4" aria-pressed="false">80 ms</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="delay-cards" id="delay-cards"></div>
+
+              <div class="canvas-wrap">
+                <div class="canvas-scroll">
+                  <canvas id="canvas-delay" class="canvas-clickable" width="1060" height="352" aria-label="Survival time and positive mechanical power across 0 to 80 ms sustained delay"></canvas>
+                </div>
+                <p class="chart-footnote">Tip: Click any delay column (0&ndash;80&nbsp;ms) on either panel or drag the slider above to compare metrics across all five configurations.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 4: SUPPORT PHASE & CPU LATENCY -->
+          <div class="lab-panel" role="tabpanel" id="panel-support" aria-labelledby="tab-support" hidden="until-found">
+            <div class="lab-panel-inner">
+              <div class="two-col-lab two-col-equal">
+                <div class="lab-col">
+                  <div class="canvas-wrap">
+                    <canvas id="canvas-support" width="540" height="350" aria-label="Support-phase failure enrichment comparing AgiBot Expedition A3 and Unitree G1"></canvas>
+                  </div>
+                </div>
+                <div class="lab-col">
+                  <div class="canvas-wrap">
+                    <canvas id="canvas-latency" width="540" height="350" aria-label="Empirical complementary CDF of single-threaded CPU inference latency across 7,409 ticks"></canvas>
+                  </div>
+                </div>
+              </div>
+              <div class="table-scroll latency-table-wrap">
+                <table class="data-table" id="latency-table">
+                  <thead>
+                    <tr>
+                      <th>Model / Runtime Backend</th>
+                      <th>Mean (ms)</th>
+                      <th>P95 (ms)</th>
+                      <th>P99 (ms)</th>
+                      <th>P99.9 (ms)</th>
+                      <th>Max (ms)</th>
+                      <th>Unused period at P99.9</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PUBLICATION FIGURES GALLERY -->
+    <section id="figures" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker"><span class="kicker-num">04</span><span>Manuscript Figures</span></div>
+            <h2>High-Resolution Publication Figures</h2>
+            <p class="section-lead">Click any figure to inspect it full-size in an accessible lightbox modal (use arrow keys to browse, press <code>Esc</code> or click outside to close).</p>
+          </div>
+        </div>
+
+        <div class="fig-editorial">
+          <!-- Row 1: Aspect-matched pair (1.96:1 & 2.48:1) -->
+          <div class="fig-row fig-row-r1">
+            <figure class="fig-card">
+              <div class="fig-card-bar">
+                <span class="fig-num">Fig. 1</span>
+                <span class="fig-tag">Motion Workload</span>
+              </div>
+              <button type="button" class="fig-trigger" data-fig-index="0" data-fig-src="/figures/fig_platforms.png" data-fig-title="Fig. 1 &mdash; Dual-Platform Whole-Body Motion Workload" data-fig-cap="Four dynamically distinct phases of the 148.18 s Tai Chi sequence executed by AgiBot Expedition A3 (58.0 kg, 160-D obs) and Unitree G1 (33.3 kg, 164-D obs with 4-D CoM balance proxy).">
+                <img src="/figures/fig_platforms.png" alt="Dual-platform keyframes of AgiBot Expedition A3 and Unitree G1 at four phases of the Tai Chi sequence" width="1504" height="767" loading="lazy">
+                <span class="fig-zoom-hint" aria-hidden="true">Zoom</span>
+              </button>
+              <figcaption><strong>Fig. 1.</strong> Dual-platform whole-body motion workload (AgiBot Expedition A3 vs. Unitree G1) across four dynamic balance regimes.</figcaption>
+            </figure>
+
+            <figure class="fig-card">
+              <div class="fig-card-bar">
+                <span class="fig-num">Fig. 2</span>
+                <span class="fig-tag">Architecture</span>
+              </div>
+              <button type="button" class="fig-trigger" data-fig-index="1" data-fig-src="/figures/control_loop.png" data-fig-title="Fig. 2 &mdash; Cyber-Physical Control &amp; RTA Architecture" data-fig-cap="Three-tier edge compute, timestamped industrial network fabric, and onboard command-age RTA / spatial split control driving 200 Hz PD servos on the 29-DOF MuJoCo digital twin.">
+                <img src="/figures/control_loop.png" alt="Block diagram of edge policy, timestamped industrial channel, onboard command-age RTA and split control, and 29-DOF MuJoCo plant" width="1517" height="612" loading="lazy">
+                <span class="fig-zoom-hint" aria-hidden="true">Zoom</span>
+              </button>
+              <figcaption><strong>Fig. 2.</strong> Three-tier edge&ndash;network&ndash;onboard RTA and spatial split-control architecture for 50 Hz networked humanoid execution.</figcaption>
+            </figure>
+          </div>
+
+          <!-- Row 2: Panoramic 3-panel figure (3.04:1) -->
+          <figure class="fig-card fig-card-wide">
+            <div class="fig-card-bar">
+              <span class="fig-num">Fig. 3</span>
+              <span class="fig-tag">Delay Sweep &middot; 3-Panel Contrast</span>
+            </div>
+            <button type="button" class="fig-trigger" data-fig-index="2" data-fig-src="/figures/fig_delay_cliff.png" data-fig-title="Fig. 3 &mdash; Whole-Body Stability Cliff vs. Fixed-Torso Arm" data-fig-cap="Time to a torso threshold, wrist deviation, and torque variation across the five tested delays.">
+              <img src="/figures/fig_delay_cliff.png" alt="Three-panel plot of survival time, wrist separation, and actuator torque-rate jitter from 0 to 80 ms delay" width="1504" height="494" loading="lazy">
+              <span class="fig-zoom-hint" aria-hidden="true">Zoom</span>
+            </button>
+            <figcaption><strong>Fig. 3.</strong> Whole-body survival cliff, wrist separation contrast against the 7-DOF fixed-torso arm, and actuator torque-rate jitter.</figcaption>
+          </figure>
+
+          <!-- Row 3: Aspect-matched pair (1.61:1 & 1.68:1) -->
+          <div class="fig-row fig-row-r3">
+            <figure class="fig-card">
+              <div class="fig-card-bar">
+                <span class="fig-num">Fig. 4</span>
+                <span class="fig-tag">800-Run Benchmark</span>
+              </div>
+              <button type="button" class="fig-trigger" data-fig-index="3" data-fig-src="/figures/fig_channel_rta.png" data-fig-title="Fig. 4 &mdash; 800-Run Industrial Channel Benchmark &amp; Local Fallback Calls" data-fig-cap="Completion under the two torso thresholds versus the local-call fraction for each synthetic channel.">
+                <img src="/figures/fig_channel_rta.png" alt="Four-panel bar and fallback-call chart for AgiBot Expedition A3 and Unitree G1 across five industrial communication channels" width="1504" height="935" loading="lazy">
+                <span class="fig-zoom-hint" aria-hidden="true">Zoom</span>
+              </button>
+              <figcaption><strong>Fig. 4.</strong> Completion and local fallback calls across five synthetic channels and 800 runs.</figcaption>
+            </figure>
+
+            <figure class="fig-card">
+              <div class="fig-card-bar">
+                <span class="fig-num">Fig. 5</span>
+                <span class="fig-tag">50 Hz Time Histories</span>
+              </div>
+              <button type="button" class="fig-trigger" data-fig-index="4" data-fig-src="/figures/fig_timeseries.png" data-fig-title="Fig. 5 &mdash; 50 Hz Closed-Loop Paired Time Histories" data-fig-cap="Two selected cases in which Hold crossed a torso threshold and the other displayed receivers reached the horizon.">
+                <img src="/figures/fig_timeseries.png" alt="Paired 50 Hz time series showing command age, torso vertical error, and positive mechanical power for AgiBot A3 Gilbert-Elliott and Unitree G1 5G URLLC" width="1504" height="893" loading="lazy">
+                <span class="fig-zoom-hint" aria-hidden="true">Zoom</span>
+              </button>
+              <figcaption><strong>Fig. 5.</strong> Selected command-age, torso-height and positive-power histories. Power peaks are shown in full.</figcaption>
+            </figure>
+          </div>
+
+          <!-- Row 4: Panoramic 2-panel figure (2.89:1) -->
+          <figure class="fig-card fig-card-wide">
+            <div class="fig-card-bar">
+              <span class="fig-num">Fig. 6</span>
+              <span class="fig-tag">Support Regime &amp; Desktop Tail Latency</span>
+            </div>
+            <button type="button" class="fig-trigger" data-fig-index="5" data-fig-src="/figures/fig_support_latency.png" data-fig-title="Fig. 6 &mdash; Pooled Support-Phase Terminations &amp; Desktop CPU Tail Latency CCDF" data-fig-cap="Pooled torso-threshold events from all five receivers versus planned support-phase duration. Desktop AMD64 CPU curves use 7,409 individual samples; ONNX markers use archived summary quantiles.">
+              <img src="/figures/fig_support_latency.png" alt="Two-panel plot showing pooled support-phase failure enrichment and single-threaded desktop CPU inference latency CCDF" width="1504" height="521" loading="lazy">
+              <span class="fig-zoom-hint" aria-hidden="true">Zoom</span>
+            </button>
+            <figcaption><strong>Fig. 6.</strong> Pooled planned single-support enrichment and desktop AMD64 inference latency (ONNX markers use summary quantiles).</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMMISSIONING GUIDELINES -->
+    <section id="guidelines" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker"><span class="kicker-num">05</span><span>Industrial Commissioning Takeaways</span></div>
+            <h2>Four Actionable Rules for Networked Humanoid Cells</h2>
+            <p class="section-lead">Design and qualification guidelines distilled from the 852 whole-body and 104 fixed-arm digital-twin simulations.</p>
+          </div>
+        </div>
+
+        <div class="rules-grid">
+          <article class="rule-card rule-blue">
+            <div class="rule-head">
+              <span class="rule-num">01</span>
+              <h3>Audit Peak Age on Floating-Base Twins</h3>
+            </div>
+            <p>At identical <strong>4.97%</strong> packet loss, A3 Hold completed <strong>14/16</strong> spaced runs versus <strong>9/16</strong> blockwise-burst runs (six paired seeds completed only spaced loss, one only burst), while sustained 20&ndash;80&nbsp;ms delays destabilized both floating-base models despite smooth fixed-arm degradation.</p>
+          </article>
+
+          <article class="rule-card rule-emerald">
+            <div class="rule-head">
+              <span class="rule-num">02</span>
+              <h3>Size RTA Threshold to Jitter &amp; Bursts</h3>
+            </div>
+            <p>Zero-threshold fallback reproduced the fresh-command baseline (<strong>16/16</strong> per platform on every synthetic channel), requiring a median <strong>4.97%&ndash;6.01%</strong> local calls under bursts/fading, <strong>15.12%</strong> under 1-tick TSN jitter, and <strong>68.48%</strong> under mixed 5G traffic.</p>
+          </article>
+
+          <article class="rule-card rule-violet">
+            <div class="rule-head">
+              <span class="rule-num">03</span>
+              <h3>Check Wrist Bounds Under Split Control</h3>
+            </div>
+            <p>Split placement recovered <strong>10/16</strong> A3 and <strong>16/16</strong> G1 completions in mixed traffic, yet 80&nbsp;ms arm delay still induced <strong>410.8&nbsp;mm</strong> wrist drift on G1 and nonmonotonic survival on A3 (74.74&nbsp;s at 20&nbsp;ms vs. completion at 40&nbsp;ms).</p>
+          </article>
+
+          <article class="rule-card rule-amber">
+            <div class="rule-head">
+              <span class="rule-num">04</span>
+              <h3>Normalize Support Risk by Exposure</h3>
+            </div>
+            <p>Pooled ratios compare events against full reference durations (<strong>3.85&times;</strong> A3, <strong>1.16&times;</strong> G1); uncompensated Hold alone gave 3.30&times; on A3 and 0.88&times; on G1. Gait-adaptive QoS tests should measure actual contacts and time at risk before termination.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- REPRODUCIBILITY & VALIDITY SCOPE -->
+    <section id="reproducibility" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker"><span class="kicker-num">06</span><span>Open Evidence &amp; Scientific Boundaries</span></div>
+            <h2>Reproducibility &amp; Validity Scope</h2>
+            <p class="section-lead">Complete transparency on archived simulation datasets, synthetic channel assumptions, and sim-to-sim fidelity checks.</p>
+          </div>
+        </div>
+
+        <section class="accordion-stack" aria-label="Methodology and reproducibility details">
+          <details class="info-box" name="repro-faq" open>
+            <summary>
+              <span>Dataset Inventory &amp; Asset Access Policy</span>
+              <span class="acc-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="info-box-body">
+              <p>
+                The supplement contains per-run results for 852 whole-body and 104 fixed-arm simulations. The website download contains selected runs, two trace windows, aggregates, and latency quantiles. Four host timing series are archived in the supplement; the G1 ONNX entry has summary statistics only. Benchmark scripts, archived datasets, and the locked A3/G1 robot models, reference motions, training code, and exported checkpoints for full physics reruns are permanently archived on <a href="https://doi.org/10.5281/zenodo.24693296" target="_blank" rel="noopener noreferrer">Zenodo (DOI: 10.5281/zenodo.24693296)</a> and publicly released on <a href="https://github.com/Cans518/humanoid-command-age-benchmark" target="_blank" rel="noopener noreferrer">GitHub</a>, or <a href="/data/benchmark_data.json" download="networked_humanoid_rta_data.json">download viewer data (JSON)</a>.
+              </p>
+            </div>
+          </details>
+
+          <details class="info-box" name="repro-faq">
+            <summary>
+              <span>Validity Boundaries &amp; Hardware Transfer Roadmap</span>
+              <span class="acc-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="info-box-body">
+              <p>
+                To maintain strict scientific clarity: (i) communication schedules are synthetic application-level 20 ms downlink traces assuming ideal uplink and synchronized clocks (no measured factory cellular traces are claimed); (ii) physics rollouts run on a rigid flat floor without external payloads, tool contact forces, or human&ndash;robot collision envelopes; (iii) A3 and G1 co-vary in total mass, sole contact geometry, training recipe, and G1&rsquo;s 4-D CoM proxy, so isolating the balance proxy&rsquo;s standalone causal share requires a dedicated intra-platform ablation; and (iv) CPU inference latencies were measured on an x86-64 host (AMD64) rather than an embedded RT-PREEMPT target. The manuscript details a three-stage hardware-in-the-loop transfer protocol replaying recorded shop-floor switch/5G timestamps through the 29-DOF digital twin prior to tethered humanoid energization.
+              </p>
+            </div>
+          </details>
+
+          <details class="info-box" name="repro-faq">
+            <summary>
+              <span>Sim-to-Sim Digital Twin Fidelity (Isaac Lab &rarr; MuJoCo)</span>
+              <span class="acc-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="info-box-body">
+              <p>
+                Both models use four 5 ms physics steps per 20 ms control tick. The A3 initial observation matched the archived Isaac Lab replay across 160 components within 2.95 &times; 10<sup>&minus;7</sup>. At zero delay both exported actors reached 148.18 s under the two torso thresholds at each tested initial velocity offset.
+              </p>
+            </div>
+          </details>
+        </section>
+
+        <div class="archive-card" aria-label="Permanent Zenodo archive and citation">
+          <div class="archive-bar">
+            <div class="archive-meta">
+              <span class="archive-label">Permanent Zenodo Archive</span>
+              <a class="doi-pill" href="https://doi.org/10.5281/zenodo.24693296" target="_blank" rel="noopener noreferrer">
+                <span class="doi-prefix">DOI</span>
+                <span class="doi-code">10.5281/zenodo.24693296</span>
+              </a>
+            </div>
+            <div class="archive-actions">
+              <div class="bib-switch" role="group" aria-label="BibTeX entry type">
+                <button type="button" class="bib-switch-btn" data-bib-kind="software" aria-pressed="true">Software</button>
+                <button type="button" class="bib-switch-btn" data-bib-kind="dataset" aria-pressed="false">Dataset</button>
+              </div>
+              <button type="button" class="btn btn-sm btn-copy-dark" id="btn-copy-doi" data-copy-text="10.5281/zenodo.24693296">Copy DOI</button>
+              <button type="button" class="btn btn-sm btn-copy-dark" id="btn-copy-bibtex">Copy BibTeX</button>
+            </div>
+          </div>
+          <pre class="archive-pre" role="region" aria-label="BibTeX citation snippet" tabindex="0"><code id="bibtex-code">@software{li2026humanoid_command_age_code,
+  title     = {Humanoid Command-Age Benchmark: Communications-Aware Whole-Body Digital Twin and Runtime Assurance},
+  author    = {Li, Liang and Xie, Yuhang and Wang, Zhengrong and Fei, Haolin},
+  year      = {2026},
+  version   = {v1.0.0},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24693296},
+  url       = {https://doi.org/10.5281/zenodo.24693296}
+}</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark brand-mark-sm" aria-hidden="true">DT</span>
+        <div>
+          <div class="footer-title">Companion Project Page &middot; <strong>humanoid-digital-twin-rta-2026.mzees.cn</strong></div>
+          <div class="footer-note">All interactive charts render live from verified 29-DOF MuJoCo &amp; CPU benchmark exports.</div>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="https://doi.org/10.5281/zenodo.24693296" target="_blank" rel="noopener noreferrer">DOI: 10.5281/zenodo.24693296</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="https://github.com/Cans518/humanoid-command-age-benchmark" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="/data/benchmark_data.json" download="networked_humanoid_rta_data.json">Verified JSON</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="#top">Back to top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Native Accessible Modal Lightbox (<dialog closedby="any">) -->
+  <dialog id="fig-lightbox" class="lightbox" closedby="any" aria-labelledby="lightbox-title">
+    <div class="lightbox-head">
+      <div class="lightbox-title-group">
+        <span class="lightbox-counter" id="lightbox-counter">1 / 6</span>
+        <h2 id="lightbox-title">Figure Preview</h2>
+      </div>
+      <div class="lightbox-actions">
+        <button type="button" class="btn btn-sm btn-icon" id="lightbox-prev" aria-label="Previous figure">&larr;</button>
+        <button type="button" class="btn btn-sm btn-icon" id="lightbox-next" aria-label="Next figure">&rarr;</button>
+        <a class="btn btn-sm" id="lightbox-raw" href="#" target="_blank" rel="noopener noreferrer">Raw PNG &nearr;</a>
+        <form method="dialog">
+          <button type="submit" class="btn btn-sm" autofocus>Close</button>
+        </form>
+      </div>
+    </div>
+    <div class="lightbox-body">
+      <img id="lightbox-img" src="" alt="">
+    </div>
+    <div class="lightbox-foot">
+      <span id="lightbox-cap"></span>
+      <span class="lightbox-kbd" aria-hidden="true"><kbd>&larr;</kbd> <kbd>&rarr;</kbd> browse &middot; <kbd>Esc</kbd> close</span>
+    </div>
+  </dialog>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

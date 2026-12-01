@@ -1,23 +1,65 @@
 name: Verify archived results
 
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   reproduce:
+    name: Verify tables, figures, JSON & SHA-256 manifests
     runs-on: ubuntu-latest
     env:
       MPLBACKEND: Agg
     steps:
-      - uses: actions/checkout@v7.0.1
-      - uses: actions/setup-python@v7.1.0
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.12'
           cache: pip
-      - run: python -m pip install -r requirements.txt
-      - run: python -m compileall -q experiment
-      - run: python experiment/print_tables.py
-      - run: python experiment/make_arch_fig.py
-      - run: python experiment/figures.py
+
+      - name: Install verification & plotting dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Syntax-check benchmark scripts
+        run: python -m compileall -q experiment
+
+      - name: Validate archived JSON & manifests
+        run: |
+          python -c "
+          import json, pathlib
+          for p in [
+            'experiment/raw_data/summary_report.json',
+            'experiment/raw_data/inference_latency_summary.json',
+            'experiment/raw_data/showcase_meta.json',
+            'training/SOURCE_LOCK.json',
+            'training/VALIDATION.json',
+          ]:
+            json.loads(pathlib.Path(p).read_text(encoding='utf-8'))
+            print('OK:', p)
+          "
+
+      - name: Verify training package SHA-256 integrity
+        working-directory: training
+        run: sha256sum -c SHA256SUMS --quiet
+
+      - name: Print archived summary tables
+        run: python experiment/print_tables.py
+
+      - name: Regenerate Fig. 2 architecture diagram
+        run: python experiment/make_arch_fig.py
+
+      - name: Cross-check aggregates and regenerate Figs. 3–6
+        run: python experiment/figures.py

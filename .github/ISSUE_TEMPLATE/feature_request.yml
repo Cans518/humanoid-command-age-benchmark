@@ -1,0 +1,24 @@
+name: Feature Request
+description: Propose a new synthetic/measured channel profile, RTA controller, robot platform, or analysis script.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Motivation & Use Case
+      description: What research or engineering question does this addition enable?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Design
+      description: Describe expected CLI interface, channel model, receiver rule, or output format.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional Context or References
+      description: Links to papers, standards (e.g., 3GPP URLLC, IEEE 802.1Qbv TSN), or datasets.
